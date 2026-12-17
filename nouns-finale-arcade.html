@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouns Finale — Boss Battle — Page 19 Game Preview</title>
+<style>
+:root{--ink:#17110b;--bg:#1d150e;--panel:#2b2116;--raised:#34261a;--cream:#f3ead8;--frame:#efe3ce;--tan:#c9b79a;--amber:#f2b33d;--orange:#e8752a;--lime:#a8c22a;--limeb:#c2d93b;--red:#e23b3b;--border:#0d0a07;--display:"Archivo Black","Anton","Arial Black",Impact,sans-serif;--body:"Trebuchet MS",Verdana,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--cream);min-height:100vh;overflow-x:hidden;background:radial-gradient(900px 560px at 50% 0%,#3a2a18 0%,transparent 62%),radial-gradient(700px 500px at 100% 110%,rgba(232,117,42,.16),transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(243,234,216,.07) 1px,transparent 1.4px);background-size:18px 18px}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 14px 36px}
+.shell{background:var(--frame);border:3px solid var(--border);border-radius:14px;padding:14px;box-shadow:8px 8px 0 rgba(0,0,0,.55);animation:screenIn .18s ease-out both}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.stage{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 50% -10%,#453119,transparent 65%),var(--panel);border:3px solid var(--border);border-radius:10px;padding:26px 24px 24px;box-shadow:inset 0 -60px 90px rgba(0,0,0,.35)}
+.stage::after{content:attr(data-wm);position:absolute;left:50%;bottom:1%;transform:translateX(-50%);font-family:var(--display);font-size:clamp(46px,10vw,104px);white-space:nowrap;color:rgba(243,234,216,.045);pointer-events:none}
+.stage>*{position:relative;z-index:1}
+.kicker{text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:900;color:var(--limeb)}
+.logo{font-family:var(--display);text-align:center;text-transform:uppercase;line-height:.95;margin:8px 0 2px;font-size:clamp(40px,8vw,72px);background:linear-gradient(180deg,var(--amber),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 var(--border))}
+h1{font-family:var(--display);text-align:center;text-transform:uppercase;line-height:.98;margin:8px 0 4px;font-size:clamp(36px,7vw,62px);color:var(--cream);text-shadow:3px 3px 0 var(--orange),6px 6px 0 rgba(0,0,0,.45)}
+h1 .lime{color:var(--limeb)}
+.tagline{text-align:center;font-size:clamp(15px,2.4vw,19px);font-weight:700;margin:10px auto 4px;max-width:640px;line-height:1.45}
+.tagline .hl{color:var(--amber)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.pill{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);background:var(--ink);border:2px solid var(--amber);border-radius:999px;padding:7px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px;margin:20px 0}
+.level{background:var(--raised);border:3px solid var(--border);border-radius:12px;padding:15px;position:relative;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.55);animation:cardIn .18s ease-out both;transition:transform .15s}
+.level:hover{transform:translate(-2px,-2px)}
+.level:nth-child(2){animation-delay:.05s}.level:nth-child(3){animation-delay:.1s}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.level .num{font-family:var(--display);font-size:42px;line-height:1;color:rgba(242,179,61,.22);position:absolute;right:12px;top:6px}
+.level b{display:block;font-family:var(--display);font-size:16px;text-transform:uppercase;margin-bottom:7px}
+.level:nth-child(1) b{color:var(--orange)}.level:nth-child(2) b{color:var(--limeb)}.level:nth-child(3) b{color:var(--amber)}
+.level span{font-size:14.5px;line-height:1.45;display:block;max-width:92%}
+.level .diff{display:inline-block;margin-top:9px;font-family:var(--display);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--tan);border-radius:999px;padding:4px 10px}
+.speed{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:18px 0}
+.speed strong{font-family:var(--display);text-transform:uppercase;font-size:14px;letter-spacing:.14em;color:var(--tan)}
+button{font:inherit;font-weight:900;border:2px solid var(--border);border-radius:10px;background:var(--raised);color:var(--cream);padding:11px 20px;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.65);transition:transform .13s,box-shadow .13s,background .13s}
+button:hover{transform:translate(-1px,-1px)}button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.65)}
+button:focus-visible{outline:3px solid var(--limeb);outline-offset:2px}
+button.selected{background:var(--amber);color:var(--ink)}
+button.primary{background:var(--amber);color:var(--ink);font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:19px;padding:15px 38px;box-shadow:5px 5px 0 rgba(0,0,0,.7)}
+.startWrap{text-align:center}#startBtn{animation:startPulse 1.6s ease-in-out infinite}
+@keyframes startPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.small{font-size:12.5px;color:var(--tan);text-align:center;margin:16px 0 0}
+.gameHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.brand .bLogo{font-family:var(--display);font-size:22px;text-transform:uppercase;background:linear-gradient(180deg,var(--amber),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 var(--border))}
+.brand .bTopic{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--limeb);margin-top:3px}
+.tabs{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.tab{font-family:var(--display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:2px solid var(--border);border-radius:10px;padding:9px 12px;box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+.tab .n{color:var(--orange);margin-right:6px}.tab.active{background:var(--amber);color:var(--ink)}.tab.active .n{color:var(--ink)}
+.iconBtn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-family:var(--display);background:var(--ink);border-radius:10px}
+.iconBtn.off{opacity:.5}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{font-family:var(--display);text-transform:uppercase;font-size:12.5px;letter-spacing:.06em;border:2px solid var(--border);border-radius:999px;padding:7px 14px;background:var(--ink);color:var(--cream);position:relative;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.chip.level{background:var(--orange);color:var(--ink)}.chip.score{background:var(--amber);color:var(--ink)}.chip.streak{color:var(--limeb)}
+.chip.pop{animation:chipPop .18s ease-out}@keyframes chipPop{45%{transform:scale(1.18) rotate(-2deg)}}
+.plusOne{position:absolute;right:-6px;top:-16px;font-family:var(--display);color:var(--limeb);font-size:19px;text-shadow:2px 2px 0 var(--border);animation:plusFloat .8s ease-out both;pointer-events:none}
+@keyframes plusFloat{from{opacity:0;transform:translateY(6px) scale(.6)}30%{opacity:1}to{opacity:0;transform:translateY(-24px) scale(1.2)}}
+.progressWrap{height:14px;background:var(--ink);border:2px solid var(--border);border-radius:999px;overflow:hidden;margin:14px 0 8px}
+#progressBar{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 14px,var(--limeb) 14px 28px);animation:stripes .6s linear infinite;transition:width .18s}
+@keyframes stripes{to{background-position:40px 0}}
+.timerRow{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
+.beat{width:15px;height:15px;border-radius:50%;background:var(--orange);border:2px solid var(--border);flex:none}
+.beat.tick{animation:beatTick .16s ease-out}@keyframes beatTick{0%{transform:scale(1.5)}}
+.bar{flex:1;height:15px;background:var(--ink);border:2px solid var(--border);border-radius:999px;overflow:hidden}
+#timerBar{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--limeb));transition:width .06s linear}
+#timerBar.mid{background:linear-gradient(90deg,var(--amber),var(--orange))}
+#timerBar.low{background:linear-gradient(90deg,var(--red),var(--orange));animation:timerPulse .35s ease-in-out infinite alternate}
+@keyframes timerPulse{to{filter:brightness(1.4)}}
+#timerText{font-family:var(--display);font-size:16px;min-width:44px;text-align:right}
+h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3.6vw,30px);line-height:1.15;margin:16px 0 6px;text-align:center;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+#questionCard{animation:qIn .18s ease-out both}@keyframes qIn{from{opacity:0;transform:translateX(30px) scale(.98)}to{opacity:1;transform:none}}
+#questionBody{position:relative;min-height:126px;display:flex;align-items:center;justify-content:center;padding:14px 6px}
+.bigCard{background:var(--cream);color:var(--ink);border:3px solid var(--border);border-radius:14px;padding:24px 32px;position:relative;box-shadow:6px 6px 0 rgba(0,0,0,.6);text-align:center;max-width:720px;animation:judgeIn .18s ease-out both}
+@keyframes judgeIn{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+.bigWord{font-family:var(--display);text-transform:lowercase;font-size:clamp(34px,7vw,58px);line-height:1.05}
+.bigWord.cap{text-transform:none}
+.sentence{font-size:clamp(20px,3.8vw,29px);font-weight:900;line-height:1.4}
+.sentence .rep{background:var(--amber);border:2px solid var(--border);border-radius:8px;padding:1px 9px;display:inline-block;animation:repWiggle 1.1s ease-in-out infinite}
+@keyframes repWiggle{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg) scale(1.05)}}
+.sentence .fill{color:var(--orange);border-bottom:5px dashed var(--orange);padding:0 10px}
+.sentence .fill.filled{border-bottom-style:solid;border-color:var(--lime);color:#5c7414;animation:fillPop .18s ease-out;display:inline-block}
+@keyframes fillPop{0%{transform:scale(.5) rotate(-4deg)}60%{transform:scale(1.25) rotate(2deg)}}
+.clue{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;color:#8a5a12;margin-bottom:10px}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-11deg);z-index:3;font-family:var(--display);text-transform:uppercase;white-space:nowrap;font-size:clamp(18px,4vw,30px);padding:8px 18px;border:5px solid currentColor;border-radius:10px;background:rgba(243,234,216,.9);animation:stampSlam .18s ease-out both;pointer-events:none}
+.stamp.yes{color:#5c7414}.stamp.no{color:var(--red)}
+@keyframes stampSlam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-11deg) scale(2.6)}60%{opacity:1;transform:translate(-50%,-50%) rotate(-11deg) scale(.92)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-11deg) scale(1)}}
+.shake{animation:shakeIt .3s ease-in-out}
+@keyframes shakeIt{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-1.4deg)}40%{transform:translateX(8px) rotate(1.2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin:20px 0 6px}
+.choices button{border-radius:12px;padding:17px 14px;font-size:18.5px;animation:choiceIn .16s ease-out both}
+.choices button:nth-child(2){animation-delay:.04s}.choices button:nth-child(3){animation-delay:.08s}.choices button:nth-child(4){animation-delay:.12s}
+@keyframes choiceIn{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.choices button:hover:not(:disabled){background:#42301d}
+.choices button.correct{background:var(--limeb);color:var(--ink);animation:correctBounce .22s ease-out both}
+@keyframes correctBounce{40%{transform:scale(1.12) rotate(-1.5deg)}100%{transform:scale(1.03)}}
+.choices button.wrong{background:var(--red);color:var(--cream);animation:shakeIt .3s ease-in-out both}
+.choices button.dim{opacity:.45}
+.feedback{min-height:74px;border:3px solid var(--border);border-radius:12px;padding:15px 18px;margin-top:16px;background:var(--cream);color:var(--ink);line-height:1.55;font-size:16.5px;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+.feedback.show{animation:feedbackIn .16s ease-out both}@keyframes feedbackIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.feedback.good{background:#eef3d2}.feedback.try{background:#f6ddd2}
+.feedback .verdict{font-family:var(--display);text-transform:uppercase;margin-right:6px}
+.feedback.good .verdict{color:#5c7414}.feedback.try .verdict{color:var(--red)}
+.actions{display:flex;justify-content:center;margin-top:18px}#nextBtn{background:var(--limeb);color:var(--ink)}
+#splash{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,10,7,.82)}
+.splashCard{text-align:center;animation:splashIn .18s ease-out both;max-width:640px;background:var(--panel);border:3px solid var(--border);border-radius:14px;padding:34px 30px;box-shadow:8px 8px 0 rgba(0,0,0,.6)}
+@keyframes splashIn{from{opacity:0;transform:scale(.7) rotate(-3deg)}to{opacity:1;transform:none}}
+.splashCard .big{font-family:var(--display);text-transform:uppercase;line-height:1.02;font-size:clamp(32px,6.6vw,54px);color:var(--amber);text-shadow:3px 3px 0 var(--orange)}
+.splashCard p{font-size:18px;font-weight:700;line-height:1.5}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetto{position:absolute;top:-4vh;border-radius:2px;animation:confFall linear both}
+@keyframes confFall{to{transform:translateY(112vh) rotate(720deg)}}
+.trophy{font-size:70px;text-align:center;line-height:1;color:var(--amber);text-shadow:4px 4px 0 var(--border);animation:trophyBounce 1.2s ease-in-out infinite}
+@keyframes trophyBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+#finalScore{text-align:center;font-size:clamp(28px,5.6vw,44px)}#finalMessage{text-align:center;font-size:18px;font-weight:700;line-height:1.5}
+.remember{background:var(--ink);border:3px dashed var(--amber);border-radius:12px;padding:16px 20px;line-height:1.6;margin:18px 0}
+.center{text-align:center}
+/* unique HUDs */
+.hudRow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.senseBadge{font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--tan);border:2px solid var(--border);border-radius:999px;padding:7px 13px;opacity:.55;transition:all .15s}
+.senseBadge.lit{background:var(--limeb);color:var(--ink);opacity:1;transform:scale(1.1) rotate(-2deg);box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+.bossWrap{display:flex;align-items:center;gap:14px;background:var(--ink);border:3px solid var(--border);border-radius:12px;padding:10px 16px;margin:10px 0 2px;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+.bossFace{font-size:44px;line-height:1;animation:bossBob 1.4s ease-in-out infinite}
+@keyframes bossBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.bossFace.hit{animation:bossHit .35s ease-in-out}
+@keyframes bossHit{20%{transform:translateX(-10px) rotate(-9deg) scale(.9)}55%{transform:translateX(8px) rotate(7deg)}}
+.bossInfo{flex:1}.bossName{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--amber)}
+.hpBar{height:16px;background:#3a1414;border:2px solid var(--border);border-radius:999px;overflow:hidden;margin-top:5px}
+#bossHP{display:block;height:100%;width:100%;background:repeating-linear-gradient(45deg,var(--red) 0 14px,#ff6b4a 14px 28px);transition:width .3s ease-out}
+.dupMeter{font-family:var(--display);text-transform:uppercase;font-size:12.5px;letter-spacing:.08em;background:var(--ink);color:var(--amber);border:2px solid var(--amber);border-radius:999px;padding:7px 15px}
+.podium{display:flex;gap:9px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}
+.podium span{font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--tan);border:2px solid var(--border);border-radius:10px;padding:8px 14px;opacity:.6;transition:all .15s}
+.podium span.lit{background:var(--amber);color:var(--ink);opacity:1;transform:translateY(-4px) scale(1.07);box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+@media(max-width:560px){main{padding:10px 6px 26px}.shell{padding:8px}.stage{padding:20px 14px}.choices{grid-template-columns:1fr 1fr}.tabs{order:3;flex-basis:100%}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}#confetti{display:none!important}}
+
+.rulesPanel{text-align:left;background:var(--ink,#17110b);border:3px solid var(--amber,#f2b33d);border-radius:14px;box-shadow:5px 5px 0 #0d0a07;padding:16px 18px;margin:16px auto;max-width:680px;color:var(--cream,#f3ead8)}
+.rulesPanel h2{font-family:var(--display,Impact,sans-serif);text-transform:uppercase;letter-spacing:.06em;color:var(--amber,#f2b33d);font-size:clamp(18px,3.4vw,24px);margin:0 0 8px}
+.rulesPanel h3{font-family:var(--display,Impact,sans-serif);text-transform:uppercase;letter-spacing:.08em;color:var(--limeb,#c2d93b);font-size:14px;margin:14px 0 6px}
+.rulesPanel p,.rulesPanel li{font-size:clamp(14px,2.6vw,16px);line-height:1.55}
+.rulesPanel p{margin:0}
+.rulesPanel ul{margin:0;padding-left:20px}
+.rulesPanel li{margin:4px 0}
+.rulesPanel b{color:var(--amber,#f2b33d)}
+</style>
+</head>
+<body>
+<main>
+  <section class="shell" id="titleScreen"><div class="stage" data-wm="NOUN GOLEM">
+    <div class="logo">Grammar Rap</div>
+    <div class="kicker">Mr Markuss's Interactive Workbook</div>
+    <h1>Nouns <span class="lime">Finale</span></h1>
+    <p class="tagline">The <span class="hl">Noun Golem</span> guards the gate to Pronouns.<br>Every correct answer is a hit. Drain its health bar.</p>
+    <div class="pills"><span class="pill">3 Levels</span><span class="pill">20 Questions</span><span class="pill">Page 19</span></div>
+    <div class="levels"><div class="level"><span class="num">1</span><b>Phase 1: Shield Breaker</b><span>Name each noun's type to crack the Golem's shield.</span><span class="diff">Warm-Up</span></div><div class="level"><span class="num">2</span><b>Phase 2: Speed Counter</b><span>The Golem speeds up. Classify each noun before its counterattack lands.</span><span class="diff">Speed Round</span></div><div class="level"><span class="num">3</span><b>Phase 3: Final Form</b><span>Fix each sentence to land the finishing blows.</span><span class="diff">Boss Difficulty</span></div></div>
+    <div class="rulesPanel" aria-label="Rules and how to play"><h2>Rules &amp; How to Play</h2><h3>The Rule</h3><p>This boss battle reviews every noun type: <b>abstract</b> (ideas), <b>common and proper</b> (general vs. specific names), <b>singular, plural, and collective</b> (one, many, or a group), <b>compound</b> (joined words), <b>possessive</b> (ownership), and <b>concrete</b> (detected by the senses).</p><h3>How to Play</h3><ul><li><b>Level 1 — Phase 1: Shield Breaker:</b> name each noun's type to crack the Noun Golem's shield.</li><li><b>Level 2 — Phase 2: Speed Counter:</b> classify each noun before the Golem's counterattack lands.</li><li><b>Level 3 — Phase 3: Final Form:</b> fix each sentence to land the finishing blows. Every correct answer drains the Golem's health bar.</li></ul><h3>Scoring, Timer &amp; Speed</h3><p>20 questions across 3 levels. Each correct answer earns <b>10 points</b>, plus a streak bonus of <b>2 points per correct answer in a row</b> (up to +10). Every question has a timer bar — answer before it runs out. Choose <b>Slow</b> for more time, <b>Medium</b> for the standard pace, or <b>Fast</b> for the hardest challenge. After each answer you will see whether you were correct and why.</p><p style="margin-top:10px">Read the rules, choose your speed below, then press <b>Play Now</b> to start.</p></div>
+    <div class="speed" aria-label="Speed setting"><strong>Speed</strong>
+      <button type="button" data-speed="slow">Slow</button>
+      <button type="button" data-speed="medium" class="selected">Medium</button>
+      <button type="button" data-speed="fast">Fast</button>
+    </div>
+    <div class="startWrap"><button type="button" class="primary" id="startBtn">Play Now</button></div>
+    <p class="small">Preview only — not embedded in Heyzine.</p>
+  </div></section>
+  <section class="shell hidden" id="gameScreen" aria-live="polite"><div class="stage" data-wm="NOUN GOLEM">
+    <div class="gameHead">
+      <div class="brand"><div class="bLogo">Grammar Rap</div><div class="bTopic">Nouns Finale — Boss Battle</div></div>
+      <div class="tabs"><span class="tab"><span class="n">1</span>Shield Breaker</span><span class="tab"><span class="n">2</span>Speed Counter</span><span class="tab"><span class="n">3</span>Final Form</span></div>
+      <button type="button" class="iconBtn" id="helpBtn" aria-label="Help">?</button>
+      <button type="button" class="iconBtn" id="soundBtn" aria-label="Sound on or off">♪</button>
+    </div>
+    <div class="top">
+      <span class="chip level" id="levelLabel"></span>
+      <span class="chip streak" id="streakLabel">Streak 0</span>
+      <span class="chip score" id="scoreLabel">0 PTS</span>
+      <span class="chip" id="roundLabel"></span>
+    </div>
+    <div class="bossWrap"><div class="bossFace" id="bossFace">🗿</div><div class="bossInfo"><div class="bossName">The Noun Golem — Phase Boss</div><div class="hpBar"><span id="bossHP"></span></div></div></div>
+    <div class="progressWrap" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="timerRow" aria-hidden="true"><span class="beat" id="beatDot"></span><div class="bar"><span id="timerBar"></span></div><span id="timerText"></span></div>
+    <div id="questionCard"><h2 id="questionTitle"></h2><div id="questionBody"></div></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback">Choose an answer.</div>
+    <div class="actions"><button type="button" class="primary hidden" id="nextBtn">Next</button></div>
+  </div></section>
+  <section class="shell hidden" id="endScreen"><div class="stage" data-wm="NOUN GOLEM">
+    <div class="kicker">Page 19 Complete</div>
+    <div class="trophy" aria-hidden="true">★</div>
+    <h2 id="finalScore"></h2><p id="finalMessage"></p>
+    <p class="remember"><strong>Remember:</strong> nouns come in kinds: <strong>proper</strong> (Denver), <strong>common</strong> (city), <strong>collective</strong> (team), <strong>compound</strong> (notebook), <strong>possessive</strong> (teacher's), <strong>concrete</strong> (music), and <strong>abstract</strong> (freedom). Name the kind and you control the sentence.</p>
+    <div class="center"><button type="button" class="primary" id="againBtn">Play Again</button></div>
+    <p class="small">Mr Markuss's Interactive Grammar Rap Workbook</p>
+  </div></section>
+</main>
+<script>
+const G={"help": "Boss battle review: abstract, common/proper, singular/plural/collective, compound, possessive, and concrete nouns. Every correct answer damages the Golem. Clear all three phases to win.", "endTop": "GOLEM DOWN. Every noun type mastered \u2014 Pronouns, here you come.", "endMid": "The Golem is cracked and wobbling. One more run finishes it.", "endLow": "The Golem stands \u2014 for now. Review the types and strike again.", "levels": [{"name": "Phase 1: Shield Breaker", "desc": "Name each noun's type to crack the Golem's shield.", "diff": "Warm-Up", "time": 25, "hint": "What kind of noun is this?", "qs": [{"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">London</div></div>", "choices": ["Common", "Proper", "Collective", "Abstract"], "a": 1, "why": "<strong>London</strong> names one specific place, so it is a <strong>proper</strong> noun \u2014 and capitalized.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">team</div></div>", "choices": ["Collective", "Compound", "Possessive", "Proper"], "a": 0, "why": "<strong>Team</strong> names a group as one unit: a <strong>collective</strong> noun.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">notebook</div></div>", "choices": ["Abstract", "Possessive", "Compound", "Collective"], "a": 2, "why": "<strong>Notebook</strong> joins note + book: a <strong>compound</strong> noun.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">freedom</div></div>", "choices": ["Concrete", "Abstract", "Proper", "Plural"], "a": 1, "why": "<strong>Freedom</strong> is an idea no sense detects: <strong>abstract</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">dogs</div></div>", "choices": ["Singular", "Possessive", "Plural", "Collective"], "a": 2, "why": "<strong>Dogs</strong> names more than one: <strong>plural</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">teacher's</div></div>", "choices": ["Possessive", "Plural", "Compound", "Proper"], "a": 0, "why": "<strong>Teacher's</strong> shows ownership with an apostrophe: <strong>possessive</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">music</div></div>", "choices": ["Abstract", "Concrete", "Collective", "Compound"], "a": 1, "why": "<strong>Music</strong> is detected by hearing: <strong>concrete</strong>.", "stamp": "Hit!"}]}, {"name": "Phase 2: Speed Counter", "desc": "The Golem speeds up. Classify each noun before its counterattack lands.", "diff": "Speed Round", "time": 11, "hint": "Fast! What kind of noun is this?", "qs": [{"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">children</div></div>", "choices": ["Singular", "Plural", "Possessive", "Collective"], "a": 1, "why": "<strong>Children</strong> is the irregular plural of child.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">Mrs. Alvarez</div></div>", "choices": ["Common", "Collective", "Proper", "Abstract"], "a": 2, "why": "<strong>Mrs. Alvarez</strong> names one specific person: <strong>proper</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">mother-in-law</div></div>", "choices": ["Compound", "Collective", "Possessive", "Plural"], "a": 0, "why": "<strong>Mother-in-law</strong> is a hyphenated <strong>compound</strong> noun.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">flock</div></div>", "choices": ["Plural", "Collective", "Abstract", "Compound"], "a": 1, "why": "A <strong>flock</strong> names a group as one unit: <strong>collective</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">honesty</div></div>", "choices": ["Concrete", "Proper", "Abstract", "Possessive"], "a": 2, "why": "<strong>Honesty</strong> is a quality, not sense-detectable: <strong>abstract</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">students'</div></div>", "choices": ["Plural", "Possessive", "Collective", "Proper"], "a": 1, "why": "<strong>Students'</strong> shows ownership by more than one student: <strong>possessive</strong>.", "stamp": "Hit!"}, {"t": "Strike the Golem!", "body": "<div class=\"bigCard\"><div class=clue>Name that noun type</div><div class=\"bigWord\">aroma</div></div>", "choices": ["Abstract", "Collective", "Concrete", "Compound"], "a": 2, "why": "An <strong>aroma</strong> is detected by smell: <strong>concrete</strong>.", "stamp": "Hit!"}]}, {"name": "Phase 3: Final Form", "desc": "Fix each sentence to land the finishing blows.", "diff": "Boss Difficulty", "time": 24, "hint": "Choose the correctly written form.", "qs": [{"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Owned by many students</div><div class=\"sentence\">The <span class=\"fill\">___</span> projects covered the whole wall.</div></div>", "choices": ["student's", "students'", "students", "student"], "a": 1, "why": "Many students own the projects, so the possessive is <strong>students'</strong> \u2014 apostrophe after the s.", "stamp": "Hit!"}, {"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Irregular plural</div><div class=\"sentence\">Two <span class=\"fill\">___</span> raced across the playground.</div></div>", "choices": ["childs", "childes", "children", "childrens"], "a": 2, "why": "The plural of child is <strong>children</strong> \u2014 no s added.", "stamp": "Hit!"}, {"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Proper noun</div><div class=\"sentence\">We drove through <span class=\"fill\">___</span> on the way to the mountains.</div></div>", "choices": ["denver", "Denver", "a city", "the city"], "a": 1, "why": "<strong>Denver</strong> is a proper noun and must be capitalized.", "stamp": "Hit!"}, {"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Compound noun</div><div class=\"sentence\">She grabbed her <span class=\"fill\">___</span> and headed to the court.</div></div>", "choices": ["basket ball", "basket-ball", "basketball", "basketsball"], "a": 2, "why": "<strong>Basketball</strong> is a closed compound noun \u2014 one word.", "stamp": "Hit!"}, {"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Group as one unit</div><div class=\"sentence\">Which sentence uses a collective noun?</div></div>", "choices": ["The players stretched.", "The team celebrated.", "The coach smiled.", "The fans cheered."], "a": 1, "why": "<strong>Team</strong> names the group as one unit: collective.", "stamp": "Hit!"}, {"t": "Finishing blow!", "body": "<div class=\"bigCard\"><div class=clue>Idea or quality</div><div class=\"sentence\">Which noun in this sentence is abstract? \u201cHer courage steadied the whole class.\u201d</div></div>", "choices": ["courage", "class", "whole", "steadied"], "a": 0, "why": "<strong>Courage</strong> is a quality no sense detects: abstract.", "stamp": "Hit!"}]}]};
+let speed='medium',level=0,qi=0,score=0,streak=0,correctCount=0,answered=false,timer=null,deadline=0,soundOn=true,totalQ=G.levels.reduce((a,l)=>a+l.qs.length,0),doneQ=0;
+const $=id=>document.getElementById(id);
+const mult={slow:1.6,medium:1,fast:.62};
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('selected',x===b));beep(520,.05)});
+function beep(f,d){if(!soundOn)return;try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').classList.toggle('off',!soundOn);$('soundBtn').textContent=soundOn?'\u266A':'\u2014'};
+$('helpBtn').onclick=()=>{alert(G.help)};
+$('startBtn').onclick=start;$('againBtn').onclick=start;
+function show(id){['titleScreen','gameScreen','endScreen'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
+function start(){level=0;qi=0;score=0;streak=0;correctCount=0;doneQ=0;show('gameScreen');render()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){
+ answered=false;const L=G.levels[level],q=L.qs[qi];
+ document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===level));
+ $('levelLabel').textContent='Level '+(level+1)+' \u00B7 '+L.name;
+ $('scoreLabel').textContent=score+' PTS';$('streakLabel').textContent='Streak '+streak;
+ $('roundLabel').textContent=(doneQ+1)+' / '+totalQ;
+ $('progressBar').style.width=(doneQ/totalQ*100)+'%';
+ $('questionTitle').textContent=q.t;
+ const card=$('questionCard');card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ $('questionBody').innerHTML=q.body;
+ const fb=$('feedback');fb.className='feedback';fb.textContent=L.hint;
+ $('nextBtn').classList.add('hidden');
+ const order=shuffle(q.choices.map((c,i)=>i));
+ $('choices').innerHTML='';
+ order.forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.choices[i];b.onclick=()=>answer(b,i);$('choices').appendChild(b)});
+ startTimer(L.time*mult[speed]);
+}
+function startTimer(sec){clearInterval(timer);const total=sec*1000;deadline=Date.now()+total;let lastSec=-1;
+ const tick=()=>{const left=Math.max(0,deadline-Date.now()),p=left/total*100,s=Math.ceil(left/1000);
+  $('timerBar').style.width=p+'%';$('timerBar').className=p<25?'low':(p<55?'mid':'');$('timerText').textContent=s+'s';
+  if(s!==lastSec){lastSec=s;const d=$('beatDot');d.classList.remove('tick');void d.offsetWidth;d.classList.add('tick');if(s<=3&&s>0)beep(880,.05)}
+  if(left<=0){clearInterval(timer);if(!answered)answer(null,-1)}};
+ tick();timer=setInterval(tick,60)}
+function answer(btn,idx){
+ if(answered)return;answered=true;clearInterval(timer);
+ const L=G.levels[level],q=L.qs[qi],ok=idx===q.a;
+ document.querySelectorAll('#choices button').forEach(b=>{b.disabled=true;
+   if(b.innerHTML===q.choices[q.a])b.classList.add('correct');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+ const body=$('questionBody').firstElementChild;
+ if(ok){score+=10+Math.min(streak,5)*2;streak++;correctCount++;beep(740,.09);setTimeout(()=>beep(990,.12),90);
+   const s=$('scoreLabel');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
+   const plus=document.createElement('span');plus.className='plusOne';plus.textContent='+'+(10+Math.min(streak-1,5)*2);s.appendChild(plus);setTimeout(()=>plus.remove(),850);
+   if(q.tag){const el=$('tag-'+q.tag);if(el)el.classList.add('lit')}
+   const hp=$('bossHP');if(hp){hp.style.width=Math.max(0,100-correctCount/totalQ*100)+'%';const f=$('bossFace');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');if(correctCount>=totalQ)f.textContent='\uD83D\uDCAB'}
+   const fill=document.querySelector('.sentence .fill');if(fill){fill.textContent=q.choices[q.a].replace(/<[^>]+>/g,'');fill.classList.add('filled')}
+ }else{streak=0;beep(220,.16);if(body)body.classList.add('shake')}
+ if(q.stamp&&body){const st=document.createElement('div');st.className='stamp '+(ok?'yes':'no');st.textContent=ok?q.stamp:'Not quite';body.appendChild(st)}
+ $('scoreLabel').textContent=score+' PTS';$('streakLabel').textContent='Streak '+streak;
+ const fb=$('feedback');fb.className='feedback show '+(ok?'good':'try');
+ fb.innerHTML='<span class="verdict">'+(ok?'Correct!':'Not quite.')+'</span>'+q.why;
+ $('nextBtn').textContent=(qi===L.qs.length-1&&level===2)?'Finish':(qi===L.qs.length-1?'Next Level':'Next');
+ $('nextBtn').classList.remove('hidden');$('nextBtn').focus();
+}
+$('nextBtn').onclick=()=>{doneQ++;const L=G.levels[level];
+ if(qi<L.qs.length-1){qi++;render()}
+ else if(level<2){splash('Level '+(level+1)+' Clear!',G.levels[level+1].name+' is next. '+G.levels[level+1].hint,()=>{level++;qi=0;render()})}
+ else end()};
+function splash(big,msg,cb){const s=document.createElement('div');s.id='splash';
+ s.innerHTML='<div class="splashCard"><div class="big">'+big+'</div><p>'+msg+'</p><button type="button" class="primary">Keep Going</button></div>';
+ document.body.appendChild(s);confetti(50);beep(660,.1);
+ s.querySelector('button').onclick=()=>{s.remove();cb()}}
+function confetti(n){const c=document.createElement('div');c.id='confetti';const cols=['#f2b33d','#e8752a','#c2d93b','#f3ead8','#e23b3b'];
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetto';const sz=6+Math.random()*8;
+  d.style.cssText='left:'+Math.random()*100+'%;width:'+sz+'px;height:'+(sz*1.6)+'px;background:'+cols[i%5]+';animation-duration:'+(1.6+Math.random()*1.4)+'s;animation-delay:'+Math.random()*.4+'s';c.appendChild(d)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+function end(){show('endScreen');$('progressBar').style.width='100%';
+ $('finalScore').textContent=correctCount+' / '+totalQ+' \u00B7 '+score+' PTS';
+ const p=correctCount/totalQ;
+ $('finalMessage').textContent=p>=.9?G.endTop:p>=.65?G.endMid:G.endLow;
+ if(p>=.65)confetti(90)}
+</script>
+</body>
+</html>
