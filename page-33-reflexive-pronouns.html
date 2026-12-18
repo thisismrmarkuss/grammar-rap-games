@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflexive Pronouns — Page 33 Game</title><style>
+:root{--ink:#17110b;--bg:#1d150e;--panel:#2b2116;--cream:#f3ead8;--frame:#efe3ce;--tan:#c9b79a;--amber:#f2b33d;--orange:#e8752a;--lime:#a8c22a;--limeb:#c2d93b;--red:#e23b3b;--border:#0d0a07;--display:"Archivo Black","Anton","Arial Black",Impact,sans-serif;--body:"Trebuchet MS",Verdana,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--body);color:var(--cream);background:radial-gradient(900px 560px at 50% 0%,#3a2a18,transparent 62%),var(--bg);min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:12px}.shell{background:var(--frame);border:3px solid var(--border);border-radius:14px;padding:10px;box-shadow:8px 8px 0 rgba(0,0,0,.55)}
+.stage{background:radial-gradient(700px 400px at 50% -10%,#453119,transparent 65%),var(--panel);border:3px solid var(--border);border-radius:10px;padding:18px 16px;min-height:520px;display:flex;flex-direction:column}
+.hidden{display:none!important}.kicker{text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:900;color:var(--limeb)}
+.logo{font-family:var(--display);text-align:center;text-transform:uppercase;font-size:clamp(34px,7vw,58px);background:linear-gradient(180deg,var(--amber),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 var(--border));margin:4px}
+h1{font-family:var(--display);text-align:center;text-transform:uppercase;font-size:clamp(28px,6vw,48px);margin:4px;text-shadow:3px 3px 0 var(--orange)}
+.tag{text-align:center;font-weight:700;color:var(--tan)}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+button{font-family:var(--display);text-transform:uppercase;cursor:pointer;border:3px solid var(--border);border-radius:10px;padding:10px 16px;background:#34261a;color:var(--cream);box-shadow:4px 4px 0 var(--border);transition:transform .12s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--border)}button.sel{background:var(--accent,var(--amber));color:#17110b}
+.play{background:linear-gradient(180deg,var(--limeb),var(--lime));color:#17110b;font-size:22px;padding:14px 34px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}@keyframes pop{from{transform:scale(.8);opacity:0}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rules{overflow-y:auto;max-height:210px;background:var(--ink);border:2px solid var(--border);border-radius:10px;padding:12px 16px;line-height:1.5}
+.hud{display:flex;justify-content:space-between;font-family:var(--display);text-transform:uppercase;font-size:13px}.hud b{color:var(--amber)}
+.bar{height:12px;background:var(--ink);border:2px solid var(--border);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent,var(--amber));transition:width .3s}
+.prompt{font-size:clamp(20px,4.5vw,30px);font-weight:900;text-align:center;margin:22px 6px;animation:pop .18s}
+.choices{display:grid;gap:12px;margin-top:auto}.choices button{font-size:clamp(17px,3.5vw,22px);padding:16px;text-transform:none;font-family:var(--body);font-weight:900}
+.gates .choices{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.gates .choices button{border-top:14px solid var(--orange)}
+.spotlight .prompt{background:radial-gradient(ellipse at center,rgba(242,179,61,.35),transparent 70%);padding:26px;border-radius:50%}
+.claim .choices button{background:linear-gradient(180deg,#4a351c,#34261a)}.mirror .choices button{transform:scaleX(1)}.mirror .prompt{letter-spacing:.02em}
+.launcher .prompt{border-bottom:4px dashed var(--lime);padding-bottom:14px}
+.good{background:var(--lime)!important;color:#17110b!important}.bad{background:var(--red)!important;color:#fff!important;animation:shake .3s}
+.feedback{text-align:center;font-weight:900;font-size:19px;min-height:64px;margin:12px}.hint{color:var(--amber);text-align:center;font-weight:700}
+.report{background:var(--ink);border-radius:10px;padding:14px 18px;line-height:1.55;overflow-y:auto;max-height:330px}.report h3{font-family:var(--display);text-transform:uppercase;color:var(--amber)}
+
+.obBody{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.obBody input{font-size:20px;font-weight:900;text-align:center;padding:12px;border:3px solid var(--border);border-radius:10px;background:var(--cream);color:var(--ink);width:min(320px,90%);margin:8px auto;display:block;font-family:var(--body)}
+.obGrid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.obGrid button{font-size:30px;padding:12px 16px}.obGrid button.sel{background:var(--accent,var(--amber));color:#17110b;transform:scale(1.08)}
+.swatch{width:52px;height:52px;border-radius:50%!important}
+.confRow{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--ink);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:900}
+.confRow .obGrid{margin:0}.confRow button{font-size:24px;padding:8px 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><div class="shell"><div class="stage mirror" id="stage">
+<div class="row" style="justify-content:flex-end"><button id="langBtn">🌐 Español</button></div>
+<section id="onboard"><div class="kicker" id="obKicker"></div><h1 id="obTitle"></h1><p class="tag" id="obSub"></p>
+<div class="obBody" id="obBody"></div><div class="bar"><i id="obProg"></i></div>
+<div class="row"><button id="obBack"></button><button class="play" id="obNext"></button></div></section>
+<section id="start" class="hidden"><div class="kicker">Grammar Rap · Mr. Markuss's Interactive Workbook · Page 33</div>
+<div class="logo">Grammar Rap</div><h1>MIRROR MATCH</h1><p class="tag" id="tagline"></p>
+<div class="rules" id="rules"></div>
+<div class="row" id="speedRow"><button data-speed="slow">🐢 Slow</button><button data-speed="medium" class="sel">⚡ Medium</button><button data-speed="fast">🔥 Fast</button></div>
+<div class="row"><button class="play" id="playBtn">▶ Play Now</button></div></section>
+<section id="game" class="hidden"><div class="hud"><span id="hudAvatar"></span><span id="level"></span><span>⭐ <b id="score">0</b></span><span>🔥 <b id="streak">0</b></span><span id="count"></span></div>
+<div class="bar"><i id="timer"></i></div><div class="prompt" id="prompt"></div><div class="hint" id="hint"></div>
+<div class="feedback" id="feedback"></div><div class="choices" id="choices"></div></section>
+<section id="end" class="hidden"><h1 id="endTitle"></h1><p class="tag" id="endScore"></p><div class="report" id="report"></div>
+<div class="row"><button class="play" id="weakBtn"></button><button id="againBtn"></button></div></section>
+</div></div></main><script>
+const GAME={"tag": "Match each person to their mirror word — self or selves?", "tagEs": "Empareja cada persona con su palabra espejo: ¿self o selves?", "skills": {"match": ["Match person to -self word", "Emparejar persona y forma", "I-myself, you-yourself, he-himself, she-herself, it-itself, we-ourselves, they-themselves.", "he → himself (never hisself)"], "choose": ["Use it in a sentence", "Usarlo en una oración", "The reflexive word points back to the subject.", "She made lunch by herself."], "fix": ["Spot the fake forms", "Detectar formas falsas", "theyself, hisself, ourself, theirselves are not words. Plural = -selves.", "They did it themselves ✓"]}, "questions": [{"skill": "match", "prompt": "I → ___", "choices": ["myself", "theyself", "hisself"], "answer": 0, "why": "I pairs with myself.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "you (one) → ___", "choices": ["yourself", "theyself", "hisself"], "answer": 0, "why": "you (one) pairs with yourself.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "he → ___", "choices": ["himself", "theyself", "hisself"], "answer": 0, "why": "he pairs with himself.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "she → ___", "choices": ["herself", "theyself", "hisself"], "answer": 0, "why": "she pairs with herself.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "it → ___", "choices": ["itself", "theyself", "hisself"], "answer": 0, "why": "it pairs with itself.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "we → ___", "choices": ["ourselves", "theyself", "hisself"], "answer": 0, "why": "we pairs with ourselves.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "match", "prompt": "they → ___", "choices": ["themselves", "theyself", "theirselves"], "answer": 0, "why": "they pairs with themselves.", "whyEs": "Cada persona tiene su forma -self/-selves.", "hint": "-self = uno · -selves = varios"}, {"skill": "choose", "prompt": "I taught ___ to draw.", "choices": ["myself", "yourself", "themselves"], "answer": 0, "why": "I → myself.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "She made lunch by ___.", "choices": ["himself", "herself", "itself"], "answer": 1, "why": "She → herself.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "We cleaned the room ___.", "choices": ["ourselves", "ourself", "myself"], "answer": 0, "why": "We → ourselves (plural -selves).", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "They fixed the bike ___.", "choices": ["theyself", "themselves", "hisself"], "answer": 1, "why": "They → themselves.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "The cat washed ___.", "choices": ["itself", "herself", "yourself"], "answer": 0, "why": "It (cat) → itself.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "You should be proud of ___. (one person)", "choices": ["yourselves", "yourself", "myself"], "answer": 1, "why": "One you → yourself.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "choose", "prompt": "He hurt ___ at practice.", "choices": ["hisself", "himself", "themselves"], "answer": 1, "why": "He → himself, never hisself.", "whyEs": "Empareja la persona con su forma reflexiva.", "hint": "I→myself · he→himself · they→themselves"}, {"skill": "fix", "prompt": "Fix it: “They did it theyself.”", "choices": ["themselves", "theirselves", "hisself"], "answer": 0, "why": "They → themselves.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}, {"skill": "fix", "prompt": "Fix it: “We made it ourself.”", "choices": ["ourselves", "myself", "yourself"], "answer": 0, "why": "We is plural → ourselves.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}, {"skill": "fix", "prompt": "Fix it: “He did it hisself.”", "choices": ["himself", "hisself is fine", "itself"], "answer": 0, "why": "Himself is the correct form.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}, {"skill": "fix", "prompt": "You all (group) → ___", "choices": ["yourself", "yourselves", "myself"], "answer": 1, "why": "Group you → yourselves.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}, {"skill": "fix", "prompt": "Which is correct?", "choices": ["theirselves", "themselves", "theyself"], "answer": 1, "why": "Themselves is correct.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}, {"skill": "fix", "prompt": "Fix it: “I did it mineself.”", "choices": ["myself", "me self", "Iself"], "answer": 0, "why": "I → myself.", "whyEs": "Las formas theyself/hisself/ourself no existen.", "hint": "plural = -selves"}]};
+let lang='en',speed='medium',queue=[],idx=0,score=0,streak=0,best=0,timer=null,deadline=0,stats={},weakMode=false;
+const $=id=>document.getElementById(id);
+const T={en:{tag:GAME.tag,play:'▶ Play Now',rules:'<b>How to play:</b> 3 levels, 20 questions. Tap the best answer fast — streaks earn combo points! Wrong? You get the rule right away, no stress. Level 1: learn it. Level 2: use it. Level 3: fix it like a pro. Spanish hints fade as you level up — you\'ve got this.',level:'Level',correct:'✅ Correct!',notquite:'💪 Not quite.',time:'⏰ Time! ',report:'⚡ Power-Up Report',strong:'💪 Your strengths',weak:'🎯 Power up next',study:'📚 Study this',practice:'🎯 Practice My Weak Spot',again:'↻ Play Again',mastered:'You powered up every skill — amazing work!',hint:'💡 Hint'},
+es:{tag:GAME.tagEs||GAME.tag,play:'▶ Jugar ahora',rules:'<b>Cómo jugar:</b> 3 niveles, 20 preguntas. Toca la mejor respuesta rápido: ¡las rachas dan puntos extra! ¿Error? Recibes la regla al instante, sin estrés. Nivel 1: apréndelo. Nivel 2: úsalo. Nivel 3: corrígelo como profesional. Las pistas en español disminuyen al subir de nivel.',level:'Nivel',correct:'✅ ¡Correcto!',notquite:'💪 Casi.',time:'⏰ ¡Tiempo! ',report:'⚡ Reporte de Poder',strong:'💪 Tus fortalezas',weak:'🎯 A fortalecer',study:'📚 Estudia esto',practice:'🎯 Practicar mi punto débil',again:'↻ Jugar otra vez',mastered:'¡Fortaleciste todas las habilidades, excelente!',hint:'💡 Pista'}};
+
+const OB={en:{kicker:'60-Second Setup · Made Just For You',next:'Next ▶',back:'◀ Back',steps:[
+ ['👋 Hey, Player!','Pick your language. First name is optional.'],
+ ['🎭 Pick Your Player','Choose an avatar and your theme color.'],
+ ['🏃 Pick Your Pace','Chill, normal, or fast — you control the clock.'],
+ ['🎯 Confidence Check','Tap how each skill feels right now. No wrong answers!'],
+ ['🧠 Quick Warm-Up','3 questions, no timer, no score. This tunes the game to YOU.']],
+ namePh:'First name (optional)',chill:'🐢 Chill',normal:'⚡ Normal',fast:'🔥 Fast',
+ conf:['😬 Tricky','😐 OK','😎 Easy'],got:'👍 Got it!',diag:'Warm-up',final:'Game',
+ compare:'📈 Warm-Up → Game',grew:'You grew here!',steady:'Steady and strong',keep:'Keep powering up'},
+es:{kicker:'Configuración de 60 segundos · Hecho para ti',next:'Siguiente ▶',back:'◀ Atrás',steps:[
+ ['👋 ¡Hola, jugador!','Elige tu idioma. Tu nombre es opcional.'],
+ ['🎭 Elige tu personaje','Escoge un avatar y tu color.'],
+ ['🏃 Elige tu ritmo','Tranquilo, normal o rápido: tú controlas el reloj.'],
+ ['🎯 Nivel de confianza','Toca cómo sientes cada habilidad. ¡No hay respuestas malas!'],
+ ['🧠 Calentamiento rápido','3 preguntas, sin reloj y sin puntos. Esto ajusta el juego para TI.']],
+ namePh:'Nombre (opcional)',chill:'🐢 Tranquilo',normal:'⚡ Normal',fast:'🔥 Rápido',
+ conf:['😬 Difícil','😐 Bien','😎 Fácil'],got:'👍 ¡Entendido!',diag:'Calentamiento',final:'Juego',
+ compare:'📈 Calentamiento → Juego',grew:'¡Creciste aquí!',steady:'Firme y fuerte',keep:'Sigue fortaleciendo'}};
+let profile={name:'',avatar:'🦁',theme:'#f2b33d',pace:'normal',conf:{},diag:{},done:false,startLv:1,boost:false};
+try{const s=JSON.parse(localStorage.getItem('grammarRapProfile')||'null');if(s)profile={...profile,...s,conf:{},diag:{},done:false};if(profile.lang)lang=profile.lang;}catch(e){}
+let obStep=0,diagIdx=0;const skillKeys=Object.keys(GAME.skills);
+const diagQs=skillKeys.map(k=>GAME.questions.find(q=>q.skill===k));
+function saveProfile(){try{localStorage.setItem('grammarRapProfile',JSON.stringify({name:profile.name,avatar:profile.avatar,theme:profile.theme,pace:profile.pace,lang}));}catch(e){}}
+function applyTheme(){document.documentElement.style.setProperty('--accent',profile.theme);const h=$('hudAvatar');if(h)h.textContent=profile.avatar;}
+function obRender(){const o=OB[lang];$('obKicker').textContent=o.kicker;$('obTitle').textContent=o.steps[obStep][0];$('obSub').textContent=o.steps[obStep][1];
+ $('obProg').style.width=((obStep+(obStep===4?diagIdx/3:0))/5*100)+'%';$('obBack').textContent=o.back;$('obBack').style.display=obStep===0||obStep===4?'none':'';
+ $('obNext').textContent=o.next;$('obNext').style.display=obStep===4?'none':'';const b=$('obBody');b.innerHTML='';applyTheme();
+ const grid=(items,sel,fn,cls)=>{const g=document.createElement('div');g.className='obGrid';items.forEach(it=>{const btn=document.createElement('button');if(cls)btn.className=cls;btn.innerHTML=it.label;if(sel(it))btn.classList.add('sel');btn.onclick=()=>{fn(it);obRender();};g.appendChild(btn);});b.appendChild(g);};
+ if(obStep===0){grid([{v:'en',label:'🇺🇸 English'},{v:'es',label:'🇪🇸 Español'}],it=>lang===it.v,it=>{lang=it.v;renderStart();});
+  const inp=document.createElement('input');inp.placeholder=o.namePh;inp.maxLength=20;inp.value=profile.name;inp.oninput=()=>profile.name=inp.value.trim().slice(0,20);b.appendChild(inp);}
+ if(obStep===1){grid(['🦁','🐯','🦊','🐼','🚀','🎸','⚽','🌟'].map(v=>({v,label:v})),it=>profile.avatar===it.v,it=>profile.avatar=it.v);
+  const g=document.createElement('div');g.className='obGrid';['#f2b33d','#c2d93b','#e8752a','#e23b3b','#4db8e8'].forEach(c=>{const btn=document.createElement('button');btn.className='swatch'+(profile.theme===c?' sel':'');btn.style.background=c;btn.setAttribute('aria-label',c);btn.onclick=()=>{profile.theme=c;obRender();};g.appendChild(btn);});b.appendChild(g);}
+ if(obStep===2){grid([{v:'chill',label:o.chill},{v:'normal',label:o.normal},{v:'fast',label:o.fast}],it=>profile.pace===it.v,it=>profile.pace=it.v);}
+ if(obStep===3){skillKeys.forEach(k=>{const r=document.createElement('div');r.className='confRow';r.innerHTML='<span>'+GAME.skills[k][lang==='es'?1:0]+'</span>';
+   const g=document.createElement('div');g.className='obGrid';o.conf.forEach((c,i)=>{const btn=document.createElement('button');btn.textContent=c;if(profile.conf[k]===i)btn.classList.add('sel');btn.onclick=()=>{profile.conf[k]=i;obRender();};g.appendChild(btn);});r.appendChild(g);b.appendChild(r);});}
+ if(obStep===4){const q=diagQs[diagIdx];const p=document.createElement('div');p.className='prompt';p.textContent=q.prompt;b.appendChild(p);
+  const box=document.createElement('div');box.className='choices';shuffle(q.choices.map((c,i)=>({c,ok:i===q.answer}))).forEach(opt=>{const btn=document.createElement('button');btn.textContent=opt.c;
+   btn.onclick=()=>{profile.diag[q.skill]=opt.ok;box.querySelectorAll('button').forEach(x=>x.disabled=true);btn.classList.add('sel');btn.textContent=o.got;
+    setTimeout(()=>{diagIdx++;if(diagIdx>=3)finishOnboard();else obRender();},650);};box.appendChild(btn);});b.appendChild(box);}}
+function finishOnboard(){skillKeys.forEach(k=>{if(profile.conf[k]===undefined)profile.conf[k]=1;});
+ const dc=skillKeys.filter(k=>profile.diag[k]).length,ac=skillKeys.reduce((a,k)=>a+profile.conf[k],0)/3;
+ profile.startLv=(dc===3||(dc===2&&ac>=1.5))?2:1;profile.boost=dc===0;profile.done=true;
+ speed={chill:'slow',normal:'medium',fast:'fast'}[profile.pace];
+ document.querySelectorAll('#speedRow button').forEach(x=>x.classList.toggle('sel',x.dataset.speed===speed));
+ saveProfile();applyTheme();$('onboard').classList.add('hidden');$('start').classList.remove('hidden');renderStart();}
+$('obNext').onclick=()=>{if(obStep<4){obStep++;obRender();}};
+$('obBack').onclick=()=>{if(obStep>0){obStep--;obRender();}};
+function need(k){return Math.max(.25,1+(profile.diag[k]===false?2:0)+(profile.conf[k]===0?1:profile.conf[k]===2?-.5:0));}
+function weightedQueue(){const alloc={};skillKeys.forEach(k=>alloc[k]=4);let rem=20-4*skillKeys.length;
+ const tot=skillKeys.reduce((a,k)=>a+need(k),0);const frac=skillKeys.map(k=>[k,rem*need(k)/tot]).sort((a,b)=>(b[1]%1)-(a[1]%1));
+ frac.forEach(([k,v])=>alloc[k]+=Math.floor(v));let left=20-skillKeys.reduce((a,k)=>a+alloc[k],0);
+ for(let i=0;left>0;i=(i+1)%frac.length){alloc[frac[i][0]]++;left--;}
+ const pools={};skillKeys.forEach(k=>pools[k]=shuffle(GAME.questions.filter(q=>q.skill===k)));
+ const out=[];let guard=0;while(out.length<20&&guard++<200){const ks=shuffle(skillKeys.filter(k=>alloc[k]>0));
+  for(const k of ks){if(out.length>=20)break;if(alloc[k]<=0)continue;alloc[k]--;
+   if(!pools[k].length)pools[k]=shuffle(GAME.questions.filter(q=>q.skill===k));
+   out.push(pools[k].pop());}}
+ return out;}
+
+function renderStart(){$('tagline').textContent=T[lang].tag;$('rules').innerHTML=T[lang].rules;$('playBtn').textContent=T[lang].play;$('langBtn').textContent=lang==='en'?'🌐 Español':'🌐 English';}
+$('langBtn').onclick=()=>{lang=lang==='en'?'es':'en';renderStart();if(!$('onboard').classList.contains('hidden'))obRender();};
+document.querySelectorAll('#speedRow button').forEach(b=>b.onclick=()=>{speed=b.dataset.speed;document.querySelectorAll('#speedRow button').forEach(x=>x.classList.toggle('sel',x===b));});
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);}
+function start(weak){weakMode=!!weak;stats={};score=0;streak=0;best=0;idx=0;
+ if(weak){queue=shuffle(GAME.questions.filter(q=>weak.includes(q.skill)));}
+ else if(profile.done){queue=weightedQueue();}
+ else{const L=[GAME.questions.slice(0,7),GAME.questions.slice(7,14),GAME.questions.slice(14,20)];queue=[...shuffle(L[0]),...shuffle(L[1]),...shuffle(L[2])];}
+ $('start').classList.add('hidden');$('end').classList.add('hidden');$('game').classList.remove('hidden');next();}
+function levelOf(i){return weakMode?2:Math.min(3,(profile.startLv||1)+Math.floor(i/7));}
+function next(){clearInterval(timer);if(idx>=queue.length)return finish();
+ const q=queue[idx],lv=levelOf(idx);$('level').textContent=T[lang].level+' '+lv;$('count').textContent=(idx+1)+' / '+queue.length;
+ $('score').textContent=score;$('streak').textContent=streak;$('prompt').textContent=q.prompt;$('feedback').textContent='';
+ $('hint').textContent=(lv===1||(profile.boost&&lv===2))?'💡 '+q.hint:'';
+ const box=$('choices');box.innerHTML='';
+ shuffle(q.choices.map((c,i)=>({c,ok:i===q.answer}))).forEach(o=>{const b=document.createElement('button');b.textContent=o.c;b.onclick=()=>answer(b,o.ok,q);box.appendChild(b);});
+ const secs={slow:25,medium:16,fast:9}[speed]-(lv-1)*2+(profile.boost?4:0);deadline=Date.now()+secs*1000;
+ timer=setInterval(()=>{const left=Math.max(0,deadline-Date.now());$('timer').style.width=(left/(secs*1000)*100)+'%';if(left<=0)answer(null,false,q,true);},100);}
+function answer(btn,ok,q,timeout){clearInterval(timer);stats[q.skill]=stats[q.skill]||{right:0,total:0};stats[q.skill].total++;
+ document.querySelectorAll('#choices button').forEach(b=>{b.disabled=true;if(b.textContent===q.choices[q.answer])b.classList.add('good');});
+ if(ok){stats[q.skill].right++;streak++;best=Math.max(best,streak);score+=100+Math.min(streak,10)*20;if(btn)btn.classList.add('good');}
+ else{streak=0;if(btn)btn.classList.add('bad');}
+ $('score').textContent=score;$('streak').textContent=streak;
+ $('feedback').innerHTML=profile.avatar+' '+(profile.name?profile.name+' — ':'')+(timeout?T[lang].time:'')+(ok?T[lang].correct+' +':'')+(ok?'':T[lang].notquite+' ')+'<br><span style="font-size:16px;color:var(--tan)">'+(lang==='es'?q.whyEs+' '+q.why:q.why)+'</span>';
+ idx++;setTimeout(next,ok?1100:2400);}
+function finish(){$('game').classList.add('hidden');$('end').classList.remove('hidden');
+ const rows=Object.entries(stats).map(([k,v])=>({k,...v,pct:Math.round(v.right/v.total*100)})).sort((a,b)=>a.pct-b.pct);
+ const weak=rows.filter(r=>r.pct<80).slice(0,2),strong=rows.filter(r=>r.pct>=80);
+ $('endTitle').textContent=T[lang].report;$('endScore').textContent='⭐ '+score+' · 🔥 Best streak / Mejor racha: '+best;
+ let h='';if(profile.done){h+='<h3>'+OB[lang].compare+'</h3>'+rows.map(r=>{const d=profile.diag[r.k];const note=(!d&&r.pct>=80)?OB[lang].grew:(d&&r.pct>=80)?OB[lang].steady:OB[lang].keep;return '<p>'+profile.avatar+' <b>'+GAME.skills[r.k][lang==='es'?1:0]+'</b>: '+OB[lang].diag+' '+(d?'✅':'🎯')+' → '+OB[lang].final+' '+r.right+'/'+r.total+' — '+note+'</p>';}).join('');}if(strong.length)h+='<h3>'+T[lang].strong+'</h3>'+strong.map(r=>'<p>🌟 '+GAME.skills[r.k][lang==='es'?1:0]+' — '+r.right+'/'+r.total+'</p>').join('');
+ if(weak.length){h+='<h3>'+T[lang].weak+'</h3>'+weak.map(r=>{const s=GAME.skills[r.k];return '<p>🎯 <b>'+s[lang==='es'?1:0]+'</b> — '+r.right+'/'+r.total+'<br>'+T[lang].study+': '+s[2]+'<br><i>'+s[3]+'</i></p>';}).join('');}
+ else h+='<p>🏆 '+T[lang].mastered+'</p>';
+ $('report').innerHTML=h;$('weakBtn').textContent=T[lang].practice;$('weakBtn').style.display=weak.length?'':'none';
+ $('weakBtn').onclick=()=>start(weak.map(r=>r.k));$('againBtn').textContent=T[lang].again;}
+$('playBtn').onclick=()=>start(null);$('againBtn').onclick=()=>start(null);renderStart();applyTheme();obRender();
+</script>
+<style id="a11y-style">
+#a11yBar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}
+#a11yBar button{font-size:12px;padding:6px 10px;border-radius:999px}
+#a11yBar button[aria-pressed="true"]{background:#f2b33d;color:#17110b}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:4px solid #00c2ff;outline-offset:3px}
+body.a11y-dyslexia,body.a11y-dyslexia button,body.a11y-dyslexia h1,body.a11y-dyslexia .logo{font-family:"Comic Sans MS","Chalkboard SE",Verdana,system-ui,sans-serif!important;letter-spacing:.06em;word-spacing:.12em;line-height:1.7}
+body.a11y-large{font-size:125%}body.a11y-large button{font-size:1.1em;padding:14px 20px}
+body.a11y-contrast{background:#000!important;color:#fff!important}
+body.a11y-contrast .shell,body.a11y-contrast .stage,body.a11y-contrast .rules{background:#000!important;color:#fff!important;border-color:#fff!important}
+body.a11y-contrast button{background:#000!important;color:#ffff00!important;border-color:#fff!important;box-shadow:none!important}
+body.a11y-contrast button.sel,body.a11y-contrast .play{background:#ffff00!important;color:#000!important}
+body.a11y-contrast h1,body.a11y-contrast .logo,body.a11y-contrast .tag,body.a11y-contrast .kicker{color:#fff!important;-webkit-text-fill-color:#fff}
+.feedback.good{border:4px solid currentColor;text-decoration:underline}
+.feedback.bad{border:4px dashed currentColor}
+</style>
+
+<script id="a11y-script">
+(function(){
+var KEY='grammarRapA11y',s={dyslexia:false,contrast:false,large:false};
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function apply(){document.body.classList.toggle('a11y-dyslexia',!!s.dyslexia);
+document.body.classList.toggle('a11y-contrast',!!s.contrast);
+document.body.classList.toggle('a11y-large',!!s.large);
+bar.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',s[b.dataset.k]?'true':'false')});}
+var bar=document.createElement('div');bar.id='a11yBar';bar.setAttribute('role','toolbar');
+bar.setAttribute('aria-label','Accessibility settings / Ajustes de accesibilidad');
+bar.innerHTML='<button type="button" id="a11yRead" aria-label="Read aloud / Leer en voz alta">🔊 Read</button>'
++'<button type="button" data-k="dyslexia" aria-pressed="false">Aa Easy-Read Font</button>'
++'<button type="button" data-k="contrast" aria-pressed="false">◐ High Contrast</button>'
++'<button type="button" data-k="large" aria-pressed="false">A+ Larger Text</button>';
+var host=document.querySelector('main')||document.body;host.insertBefore(bar,host.firstChild);
+bar.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){s[b.dataset.k]=!s[b.dataset.k];save();apply()}});
+function curLang(){try{if(typeof lang!=='undefined')return lang}catch(e){}
+var lb=document.getElementById('langBtn');return lb&&/english/i.test(lb.textContent)?'es':'en'}
+function visibleText(){
+var ids=['game','onboard','start','end'],txt='';
+for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+if(el&&!el.classList.contains('hidden')&&el.offsetParent!==null){txt=el.innerText;break}}
+if(!txt)txt=document.body.innerText;
+return txt.replace(/\s+/g,' ').trim().slice(0,1200)}
+document.getElementById('a11yRead').onclick=function(){
+if(!('speechSynthesis' in window))return;
+if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+var u=new SpeechSynthesisUtterance(visibleText());
+u.lang=curLang()==='es'?'es-ES':'en-US';u.rate=.95;speechSynthesis.speak(u)};
+document.addEventListener('keydown',function(e){
+if(/^[1-4]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+var ch=document.querySelectorAll('#choices button');
+var b=ch[+e.key-1];if(b&&b.offsetParent!==null){e.preventDefault();b.click()}}});
+var fb=document.getElementById('feedback');
+if(fb){fb.setAttribute('aria-live','polite');
+new MutationObserver(function(){
+var t=fb.textContent.trim();if(!t)return;
+var good=fb.classList.contains('good')||/correct|¡correcto|great|well done/i.test(t);
+var bad=fb.classList.contains('bad')||/not quite|incorrect|try again|casi/i.test(t);
+if(good&&t.indexOf('✓')!==0)fb.textContent='✓ Correct — '+t;
+else if(bad&&t.indexOf('✕')!==0)fb.textContent='✕ Not quite — '+t;
+}).observe(fb,{childList:true,characterData:true,subtree:true})}
+apply();
+})();
+</script>
+
+<script>
+/* Grammar Rap aggregate analytics — PRIVACY BY DESIGN (district diverse-learner support)
+   OFF by default. Enabled ONLY by district config: window.GRAMMAR_RAP_ANALYTICS={enabled:true,endpoint:'https://...',district:'CODE'}
+   or URL params ?analytics=1&district=CODE (group codes also via params: grade, ell, iep504, school, group).
+   Categorical events ONLY: lesson, sub-skill diagnostic/final accuracy, language, accessibility features, pace, completion, weak replay.
+   Group codes come ONLY from district-supplied config/URL — NEVER asked of student. NEVER name/ID/free text/voice/location.
+   Small-group suppression (no cell <10-20 students) is a SERVER/DASHBOARD requirement before any reporting.
+   Empty endpoint = no network; events queue in-memory + localStorage for district review/export. */
+(function(){
+try{
+var qs=new URLSearchParams(location.search);
+var cfg=window.GRAMMAR_RAP_ANALYTICS||{};
+var enabled=cfg.enabled===true||qs.get('analytics')==='1';
+var district=cfg.district||qs.get('district')||'';
+if(!enabled||!district)return;
+var endpoint=cfg.endpoint||qs.get('endpoint')||'';
+var group={grade_band:cfg.grade||qs.get('grade')||'',ell_level:cfg.ell||qs.get('ell')||'',iep504:cfg.iep504||qs.get('iep504')||'',school_code:cfg.school||qs.get('school')||'',demographic_group:cfg.group||qs.get('group')||''};
+var lesson=(document.title||location.pathname.split('/').pop()||'lesson').slice(0,80);
+var queue=[];try{queue=JSON.parse(localStorage.getItem('grammarRapAnalyticsQueue')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('grammarRapAnalyticsQueue',JSON.stringify(queue.slice(-200)))}catch(e){}}
+function flush(){if(!endpoint||!queue.length)return;var payload=JSON.stringify({district:district,events:queue});var sent=false;
+ try{if(navigator.sendBeacon)sent=navigator.sendBeacon(endpoint,new Blob([payload],{type:'application/json'}))}catch(e){}
+ if(sent){queue=[];save();}else{try{fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).then(function(r){if(r.ok){queue=[];save();}}).catch(function(){})}catch(e){}}}
+function emit(type,data){var ev={type:type,lesson:lesson,district:district,group:group,ts:new Date().toISOString().slice(0,13)};for(var k in data)ev[k]=data[k];queue.push(ev);save();flush();}
+function g(name){try{return eval(name)}catch(e){return undefined}}
+function langNow(){return g('lang')||document.documentElement.lang||'en'}
+function a11yUsed(){var u=[];try{var s=JSON.parse(localStorage.getItem('grammarRapA11y')||'{}');for(var k in s)if(s[k])u.push(k)}catch(e){}return u}
+var foot=document.createElement('div');foot.setAttribute('role','note');
+foot.style.cssText='font-size:11px;text-align:center;padding:6px;opacity:.85';
+function footText(){foot.textContent=langNow()==='es'?'Datos grupales anónimos solo cuando tu escuela lo activa':'Anonymous group data only when your school turns it on';}
+footText();document.body.appendChild(foot);
+emit('session_start',{language:langNow(),accessibility:a11yUsed()});
+var reported=false,diagSent=false;
+setInterval(function(){footText();
+ var prof=g('profile');
+ if(prof&&prof.done&&!diagSent){diagSent=true;emit('diagnostic',{language:langNow(),pace:prof.pace||'',subskills:prof.diag||{},accessibility:a11yUsed()});}
+ var end=document.getElementById('end'),rep=document.getElementById('report');
+ if(end&&rep&&!end.classList.contains('hidden')&&rep.textContent.trim()&&!reported){reported=true;
+  var st=g('stats')||{},final={};for(var k in st)final[k]={right:st[k].right,total:st[k].total};
+  emit('completion',{language:langNow(),pace:(prof&&prof.pace)||g('speed')||'',diagnostic:(prof&&prof.diag)||{},final:final,accessibility:a11yUsed()});}
+ if(end&&end.classList.contains('hidden'))reported=false;
+},1000);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;
+ if(t.id==='weakBtn')emit('weak_replay',{language:langNow()});
+ var tx=(t.textContent||'').toLowerCase();
+ if(/read|leer|easy-read|contrast|contraste|larger|texto/.test(tx))setTimeout(function(){emit('accessibility',{language:langNow(),accessibility:a11yUsed()})},50);
+},true);
+window.addEventListener('pagehide',flush);
+}catch(e){}
+})();
+</script>
+</body></html>
