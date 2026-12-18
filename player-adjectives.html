@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammar Rap — Adjectives Song</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#33182b;color:#f3ead8;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:10px 14px 4px;display:flex;align-items:center;gap:10px}
+.motif{font-size:34px}h1{margin:0;font-size:clamp(20px,4.5vh,34px);text-transform:uppercase;letter-spacing:.5px}
+.sub{color:#f48fb1;font-weight:700;font-size:clamp(11px,2vh,15px)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 16px;gap:10px;min-height:0}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{background:#f48fb1;color:#17110b;border:3px solid #000;border-radius:12px;padding:10px 16px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #000;font-size:16px}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#play{font-size:22px;padding:12px 26px;background:#8e4585;color:#fff}
+.speed[aria-pressed="true"]{background:#fff}
+input[type=range]{flex:1;min-width:140px;accent-color:#f48fb1;height:28px}
+.time{font-variant-numeric:tabular-nums;font-weight:800}
+#lyrics{display:none;background:rgba(0,0,0,.45);border:2px solid #f48fb1;border-radius:12px;padding:10px 14px;overflow:auto;max-height:46vh;font-size:15px;line-height:1.5}
+#lyrics.open{display:block}
+.chap{display:flex;gap:6px;flex-wrap:wrap}.chap button{padding:6px 10px;font-size:12px;background:#f3ead8}
+.note{font-size:12px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="motif" aria-hidden="true">🎨</div><div><h1>Grammar Rap: Adjectives</h1><div class="sub">Gallery, Mystery & Describing Lab · Workbook pages 60, 62, 65, 68, 70, 73 · Listen first, then play the game</div></div></header>
+<main>
+<audio id="audio" src="gr-adjectives.mp3" preload="metadata" aria-label="Grammar Rap Adjectives song"></audio>
+<div class="controls">
+<button id="play" aria-label="Play or pause the Adjectives song">▶ Play</button>
+<button id="replay" aria-label="Replay from the start">↺ Replay</button>
+<input id="seek" type="range" min="0" max="142.11" step="0.1" value="0" aria-label="Seek through the song">
+<span class="time"><span id="cur">0:00</span> / <span id="tot">2:22</span></span>
+</div>
+<div class="controls" role="group" aria-label="Playback speed">
+<span class="note">Speed:</span>
+<button class="speed" data-rate="0.75" aria-pressed="false">0.75×</button>
+<button class="speed" data-rate="1" aria-pressed="true">1×</button>
+<button class="speed" data-rate="1.25" aria-pressed="false">1.25×</button>
+<button id="toggleLyrics" aria-expanded="false" aria-controls="lyrics">📜 Lyrics / Chapters</button>
+</div>
+<section id="lyrics" aria-label="Lyrics and chapters">
+<p><strong>Lyrics are printed in the back of the workbook, pages 89–95.</strong> Follow along there while you listen. A timed on-screen lyric transcript will be added after Mr. Markuss reviews it.</p>
+<p class="note">Chapter markers below are placeholders spaced across the song by lesson topic — exact timings to be confirmed.</p>
+<div class="chap"><button data-seek="0.0">1. Articles</button><button data-seek="28.4">2. Describing words</button><button data-seek="56.8">3. Comparative</button><button data-seek="85.3">4. Superlative</button><button data-seek="113.7">5. Proper & possessive adjectives</button></div>
+</section>
+</main>
+<script>
+const a=document.getElementById('audio'),play=document.getElementById('play'),seek=document.getElementById('seek'),cur=document.getElementById('cur');
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+play.onclick=()=>{if(a.paused){a.play()}else{a.pause()}};
+a.onplay=()=>play.textContent='⏸ Pause';a.onpause=()=>play.textContent='▶ Play';
+a.ontimeupdate=()=>{seek.value=a.currentTime;cur.textContent=fmt(a.currentTime)};
+a.onloadedmetadata=()=>{seek.max=a.duration;document.getElementById('tot').textContent=fmt(a.duration)};
+seek.oninput=()=>{a.currentTime=parseFloat(seek.value);cur.textContent=fmt(a.currentTime)};
+document.getElementById('replay').onclick=()=>{a.currentTime=0;a.play()};
+document.querySelectorAll('.speed').forEach(b=>b.onclick=()=>{a.playbackRate=parseFloat(b.dataset.rate);document.querySelectorAll('.speed').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const ly=document.getElementById('lyrics'),tg=document.getElementById('toggleLyrics');
+tg.onclick=()=>{const open=ly.classList.toggle('open');tg.setAttribute('aria-expanded',open)};
+document.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>{a.currentTime=parseFloat(b.dataset.seek);a.play()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;
+if(e.code==='Space'){e.preventDefault();play.onclick()}
+if(e.key==='ArrowRight')a.currentTime=Math.min(a.duration||0,a.currentTime+10);
+if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-10);});
+</script></body></html>
