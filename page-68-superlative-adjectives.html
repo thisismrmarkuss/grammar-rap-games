@@ -550,8 +550,8 @@ body.a11y-dyslexia h1,body.a11y-dyslexia .logo{transform:none!important;letter-s
 .grGamePreview{display:flex;align-items:stretch;gap:10px;width:min(760px,96%);height:clamp(62px,12.5vh,88px);margin:5px auto 4px;padding:6px 8px;box-sizing:border-box;background:linear-gradient(120deg,#e0f2fe33,#facc1533),rgba(23,17,11,.88);border:3px solid #17110b;border-radius:16px;box-shadow:5px 5px 0 rgba(0,0,0,.5);text-align:left;flex:0 0 auto;overflow:hidden}
 .grGamePreview .grgpText{flex:1 1 42%;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .grGamePreview .grgpLabel{font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e0f2fe}
-.grGamePreview .grgpName{font-family:var(--display,inherit);font-size:clamp(19px,3.6vh,30px);line-height:.98;font-weight:900;text-transform:uppercase;color:#fff7e6;text-shadow:2px 2px 0 #17110b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grGamePreview .grgpLesson{font-size:clamp(10px,1.8vh,13px);font-weight:800;color:#f3ead8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grGamePreview .grgpName{font-family:var(--display,inherit);font-size:clamp(14px,2.7vh,23px);line-height:.95;font-weight:900;text-transform:uppercase;color:#fff7e6;text-shadow:2px 2px 0 #17110b;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.grGamePreview .grgpLesson{font-size:clamp(9px,1.6vh,12px);font-weight:800;color:#f3ead8;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .grGamePreview .grgpScene{flex:1 1 58%;min-width:0;border:2.5px solid #17110b;border-radius:11px;overflow:hidden;background:#241a10}
 .grGamePreview .grgpScene svg{display:block}
 @media(max-width:560px){.grGamePreview{gap:6px;padding:5px}.grGamePreview .grgpName{font-size:16px}.grGamePreview .grgpLesson{font-size:9.5px}}
