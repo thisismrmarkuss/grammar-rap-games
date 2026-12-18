@@ -293,4 +293,209 @@ function add(){document.body.appendChild(b);label();setInterval(label,3000);}
 if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
 })();
 </script>
+<!--GRAMMAR_RAP_I18N_V1-->
+<style id="i18n-style">
+#i18nBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:6px 0;font-family:inherit}
+#i18nBar select,#i18nBar button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:2px solid #0d0a07;background:#2b2116;color:#f3ead8;cursor:pointer}
+#i18nChip{display:none;margin:6px auto;max-width:96%;background:#34261a;color:#f3ead8;border:2px solid #f2b33d;border-radius:12px;padding:8px 10px;font-size:14px;text-align:center}
+#i18nChip b{color:#c2d93b}
+#i18nFrame{font-size:13px;color:#c9b79a;margin-top:4px}
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] #choices,html[dir="rtl"] .choices{direction:rtl}
+#i18nVocab{margin-top:10px;text-align:start}
+</style>
+<script id="i18n-script">
+(function(){
+var LANGS=[['en','🇺🇸 English'],['es','🇪🇸 Español'],['ar','العربية'],['zh','简体中文'],['vi','Tiếng Việt'],['ht','Kreyòl Ayisyen'],['fr','Français'],['pt','Português'],['ru','Русский'],['ko','한국어'],['ur','اردو'],['mh','Kajin M̧ajeļ (Marshallese)'],['haw','ʻŌlelo Hawaiʻi'],['chk','Fóósun Chuuk (Chuukese)'],['sm','Gagana Sāmoa'],['to','Lea Faka-Tonga'],['fj','Vosa Vakaviti (Fijian)'],['pau','A tekoi er a Belau (Palauan)'],['ch','Finu\' Chamoru']];
+var RTL={ar:1,ur:1};
+/* UI order: en es ar zh vi ht fr pt ru ko ur mh haw chk sm to fj pau ch */
+var UI={
+pick:['Pick your language','Elige tu idioma','اختر لغتك','选择你的语言','Chọn ngôn ngữ','Chwazi lang ou','Choisis ta langue','Escolhe a tua língua','Выбери язык','언어를 선택하세요','اپنی زبان منتخب کریں','Kōm̧m̧an am kajin','E koho i kāu ʻōlelo','Fili ngeni fóós','Filifili lau gagana','Fili hoʻo lea','Digitaka na nomu vosa','Molech a tekoi er kau','Åyi i lengguåhi-mu'],
+how:['How to play: 3 levels, 20 questions. Tap the best answer. Wrong? You get the rule right away.','Cómo jugar: 3 niveles, 20 preguntas. Toca la mejor respuesta. ¿Error? Recibes la regla al instante.','طريقة اللعب: 3 مستويات، 20 سؤالًا. اختر أفضل إجابة. أخطأت؟ ستحصل على القاعدة فورًا.','玩法：3个级别，20道题。点击最佳答案。答错了？马上给你规则。','Cách chơi: 3 cấp, 20 câu. Chạm đáp án tốt nhất. Sai? Bạn nhận quy tắc ngay.','Kijan pou jwe: 3 nivo, 20 kesyon. Tape pi bon repons lan. Ou fè erè? Ou jwenn règ la touswit.','Comment jouer : 3 niveaux, 20 questions. Touche la meilleure réponse. Erreur ? Tu reçois la règle tout de suite.','Como jogar: 3 níveis, 20 perguntas. Toca na melhor resposta. Erraste? Recebes a regra logo.','Как играть: 3 уровня, 20 вопросов. Нажми лучший ответ. Ошибка? Сразу получишь правило.','놀이 방법: 3단계, 20문제. 가장 좋은 답을 누르세요. 틀리면 규칙을 바로 알려줘요.','کھیلنے کا طریقہ: 3 درجے، 20 سوالات۔ بہترین جواب منتخب کریں۔ غلطی؟ قاعدہ فوراً ملے گا۔','Wāween ikkure: 3 level, 20 kajjitōk. Jibwe uwaak eo eṃṃantata. Ewor bōd? Kwōj bōk kien eo ilo iien eo.','Pehea e pāʻani ai: 3 pae, 20 nīnau. E kaomi i ka pane maikaʻi loa. Hewa? Loaʻa koke ka lula.','Ngeni e kúkkún: 3 level, 20 kapas eis. Pwanú ewe mwán mwán. Mwa? Kopwe angei ewe alluk me mwirin.','Faʻafefea ona taʻalo: 3 tulaga, 20 fesili. Oomi le tali sili. Sese? E te maua vave le tulafono.','Founga vaʻinga: tuʻunga ʻe 3, fehuʻi ʻe 20. Lomi ʻa e tali lelei taha. Hala? Te ke maʻu leva ʻa e lao.','Vakacava na qito: 3 ivakatagedegede, 20 taro. Tabaka na i sau vinaka duadua. Cala? O na ciqoma vakatotolo na lawa.','A uchul a omengur: 3 level, 20 ker. Mla a ungil chesul. Ng mla mekngit? Ke mo melai a llach er a ikel taem.','Håfa taimanu humugando: 3 na lebel, 20 na kuestion. Tåtak i mås maolek na ineppe. Linachi? Un risibi i aregla en seguida.'],
+play:['▶ Play Now','▶ Jugar ahora','▶ العب الآن','▶ 开始玩','▶ Chơi ngay','▶ Jwe kounye a','▶ Jouer','▶ Jogar agora','▶ Играть','▶ 지금 놀기','▶ ابھی کھیلیں','▶ Ikkure Kiiō','▶ E pāʻani i kēia manawa','▶ Kúkkún Iei','▶ Taʻalo Nei','▶ Vaʻinga Leva','▶ Qito Oqo','▶ Omengur Elechang','▶ Hugando Pago'],
+next:['Next ▶','Siguiente ▶','التالي ▶','下一步 ▶','Tiếp ▶','Swivan ▶','Suivant ▶','Seguinte ▶','Далее ▶','다음 ▶','اگلا ▶','Tokelik ▶','Aʻe ▶','Mwirin ▶','Sosoʻo ▶','Hoko ▶','Tarava ▶','Ng er a uriul ▶','Sigente ▶'],
+back:['◀ Back','◀ Atrás','◀ رجوع','◀ 返回','◀ Quay lại','◀ Tounen','◀ Retour','◀ Voltar','◀ Назад','◀ 뒤로','◀ واپس','◀ Rọọl','◀ Hoʻi','◀ Seir','◀ Toe foʻi','◀ Foki','◀ Lesu','◀ Ocher','◀ Tåtte'],
+correct:['✅ Correct!','✅ ¡Correcto!','✅ صحيح!','✅ 正确！','✅ Đúng!','✅ Kòrèk!','✅ Correct !','✅ Correto!','✅ Верно!','✅ 정답!','✅ درست!','✅ Jejjot!','✅ Pololei!','✅ Pwúng!','✅ Saʻo!','✅ Tonu!','✅ Dodonu!','✅ Meral ungil!','✅ Dinanchi!'],
+notquite:['💪 Not quite.','💪 Casi.','💪 ليس تمامًا.','💪 还差一点。','💪 Chưa đúng.','💪 Pa fin kòrèk.','💪 Pas tout à fait.','💪 Quase.','💪 Не совсем.','💪 아쉬워요.','💪 بالکل درست نہیں۔','💪 Jab dik.','💪 ʻAʻole pololei loa.','💪 Ese pwúng.','💪 Leai se saʻo atoatoa.','💪 ʻIkai tonu kakato.','💪 Sega ni dodonu taucoko.','💪 Ng diak el ungil.','💪 Ti dinanchi todu.'],
+level:['Level','Nivel','المستوى','级别','Cấp','Nivo','Niveau','Nível','Уровень','단계','درجہ','Level','Pae','Level','Tulaga','Tuʻunga','Ivakatagedegede','Level','Lebel'],
+report:['⚡ Power-Up Report','⚡ Reporte de Poder','⚡ تقرير التقوية','⚡ 能量报告','⚡ Báo cáo Sức mạnh','⚡ Rapò Fòs','⚡ Rapport de Progrès','⚡ Relatório de Poder','⚡ Отчёт силы','⚡ 파워업 리포트','⚡ پاور اپ رپورٹ','⚡ Riboot in Kajoor','⚡ Hōʻike Hoʻoikaika','⚡ Ripootin Pochokun','⚡ Lipoti o le Malosi','⚡ Lipooti Fakalahi','⚡ iTukutuku ni Kaukauwa','⚡ Report er a Klisich','⚡ Ripot i Fuetsa'],
+strong:['💪 Your strengths','💪 Tus fortalezas','💪 نقاط قوتك','💪 你的强项','💪 Điểm mạnh của bạn','💪 Fòs ou','💪 Tes points forts','💪 Os teus pontos fortes','💪 Твои сильные стороны','💪 너의 강점','💪 آپ کی طاقتیں','💪 Am kajoor','💪 Kou mau ikaika','💪 Om pochokun','💪 Lou malosi','💪 Hoʻo mālohi','💪 Nomu kaukauwa','💪 A klisich er kau','💪 I fuetsa-mu'],
+weak:['🎯 Power up next','🎯 A fortalecer','🎯 قوِّ التالي','🎯 下一步加强','🎯 Tăng sức tiếp','🎯 Ranfòse apre','🎯 À renforcer','🎯 Fortalece a seguir','🎯 Усиль дальше','🎯 다음에 강화하기','🎯 اگلا مضبوط کریں','🎯 Kajoor tok','ʻ🎯 Hoʻoikaika aʻe','🎯 Pochokun mwirin','🎯 Faʻamalosi sosoo','🎯 Fakamālohi hoko','🎯 Vakaukauwataka tarava','🎯 Meral klisich er a uriul','🎯 Na\'metgot sigente'],
+study:['📚 Study this','📚 Estudia esto','📚 ادرس هذا','📚 学习这个','📚 Học phần này','📚 Etidye sa','📚 Étudie ceci','📚 Estuda isto','📚 Изучи это','📚 이것을 공부하세요','📚 یہ پڑھیں','📚 Ekkatak men','📚 E aʻo i kēia','📚 Kaeo ei','📚 Suʻesuʻe lenei','📚 Ako ʻeni','📚 Vulica oqo','📚 Mesuub tial','📚 Estudia este'],
+practice:['🎯 Practice My Weak Spot','🎯 Practicar mi punto débil','🎯 تدرّب على نقطة ضعفي','🎯 练习我的弱点','🎯 Luyện điểm yếu','🎯 Pratike pwen fèb mwen','🎯 Pratiquer mon point faible','🎯 Praticar o meu ponto fraco','🎯 Тренировать слабое место','🎯 약점 연습하기','🎯 کمزور حصے کی مشق','🎯 Practice am jorrāān','🎯 E hoʻomaʻamaʻa i koʻu wahi nāwaliwali','🎯 Practice ai neú mwán','🎯 Faʻataʻitaʻi loʻu vaivaiga','🎯 Akoako hoku vaivai','🎯 Vakatovotovotaka na noqu malumalumu','🎯 Practice a diak el klisich','🎯 Praktika i dibi-mu'],
+again:['↻ Play Again','↻ Jugar otra vez','↻ العب مرة أخرى','↻ 再玩一次','↻ Chơi lại','↻ Jwe ankò','↻ Rejouer','↻ Jogar outra vez','↻ Играть снова','↻ 다시 놀기','↻ دوبارہ کھیلیں','↻ Ikkure Bar','↻ E pāʻani hou','↻ Kúkkún seir','↻ Taʻalo toe','↻ Vaʻinga toe','↻ Qito tale','↻ Omengur er a uriul','↻ Hugando ta\'lo'],
+hear:['🔊 Hear it (English, slow)','🔊 Escúchalo (inglés, lento)','🔊 اسمعها (إنجليزي، ببطء)','🔊 听一听（英语，慢速）','🔊 Nghe (tiếng Anh, chậm)','🔊 Tande l (angle, dousman)','🔊 Écoute (anglais, lent)','🔊 Ouve (inglês, devagar)','🔊 Слушай (английский, медленно)','🔊 듣기 (영어, 천천히)','🔊 سنیں (انگریزی، آہستہ)','🔊 Rojake (English, em̧m̧an)','🔊 E hoʻolohe (ʻōlelo Pelekania, mālie)','🔊 Rongorong (English, mwotiw)','🔊 Faʻalogo (Igilisi, lemu)','🔊 Fanongo (lea fakapālangi, māmālie)','🔊 Rogoca (Vosa Vakavalagi, malua)','🔊 Ronges (English, melemolem)','🔊 Ekkungok (Ingles, despåsiu)'],
+say:['🗣 Say it','🗣 Dilo','🗣 قلها','🗣 说一说','🗣 Nói thử','🗣 Di l','🗣 Dis-le','🗣 Diz','🗣 Скажи','🗣 말해 보기','🗣 کہیں','🗣 Baat e','🗣 E ʻōlelo','🗣 Kapas','🗣 Fai mai','🗣 Lea','🗣 Tukuna','🗣 Mluuch','🗣 Sångan'],
+frame:['Sentence frame','Marco de oración','إطار الجملة','句子框架','Khung câu','Ankadreman fraz','Cadre de phrase','Estrutura da frase','Рамка предложения','문장 틀','جملے کا ڈھانچہ','Frame in naan','Kiʻi māmala ʻōlelo','Frame in kapas','Faʻavae o fuaiupu','Fremi ʻo e sētesi','iTuvatuva ni yatuvosa','Frame er a tekoi','Kahåt i sentensia'],
+glossary:['Word help','Ayuda de palabras','مساعدة الكلمات','词汇帮助','Trợ giúp từ','Èd mo','Aide-mots','Ajuda de palavras','Помощь со словами','단어 도움','لفظ کی مدد','Jipañ in naan','Kōkua huaʻōlelo','Áninis ngeni fóós','Fesoasoani upu','Tokoni lea','Veivuke ni vosa','Ongdibel er a tekoi','Ayuda palabrås'],
+vocab:['📖 English words you learned','📖 Palabras en inglés que aprendiste','📖 كلمات إنجليزية تعلمتها','📖 你学到的英语单词','📖 Từ tiếng Anh bạn đã học','📖 Mo angle ou aprann','📖 Mots anglais appris','📖 Palavras em inglês aprendidas','📖 Английские слова, которые ты выучил','📖 배운 영어 단어','📖 سیکھے گئے انگریزی الفاظ','📖 Naan in English kwar ekkatak','📖 Nā huaʻōlelo Pelekania i aʻo ʻia','📖 Kapas English ka kaeo','📖 Upu Igilisi na e aʻoaʻoina','📖 Ngaahi lea fakapālangi naʻa ke ako','📖 Vosa Vakavalagi o vulica','📖 Tekoi English ke mla mesuub','📖 Palabrås Ingles un tiningo'],
+hint:['Hint: read the English sentence. Look at the key word.','Pista: lee la oración en inglés. Mira la palabra clave.','تلميح: اقرأ الجملة الإنجليزية. انظر إلى الكلمة الأساسية.','提示：读英语句子。看关键词。','Gợi ý: đọc câu tiếng Anh. Nhìn từ khóa.','Endis: li fraz angle a. Gade mo kle a.','Indice : lis la phrase anglaise. Regarde le mot-clé.','Dica: lê a frase em inglês. Olha a palavra-chave.','Подсказка: прочитай английское предложение. Посмотри на ключевое слово.','힌트: 영어 문장을 읽고 핵심 단어를 보세요.','اشارہ: انگریزی جملہ پڑھیں۔ اہم لفظ دیکھیں۔','Hint: riit naan in English eo. Lale naan eo aorōk.','Kōkua: e heluhelu i ka māmala Pelekania. E nānā i ka huaʻōlelo nui.','Hint: anneani ewe kapas English. Nengeni ewe mwán kapas.','Fesoasoani: faitau le fuaiupu Igilisi. Vaʻai i le upu autū.','Tokoni: lau ʻa e sētesi fakapālangi. Sio ki he lea mahuʻinga.','Veiqaravi: wilika na yatuvosa Vakavalagi. Raica na vosa bibi.','Hint: mla a tekoi English. Mla a meral tekoi.','Ayuda: taitai i sentensia Ingles. Atan i palabrå mås impottånte.'],
+slow:['🐢 Slow','🐢 Lento','🐢 بطيء','🐢 慢','🐢 Chậm','🐢 Dousman','🐢 Lent','🐢 Lento','🐢 Медленно','🐢 천천히','🐢 آہستہ','🐢 Em̧m̧an','🐢 Mālie','🐢 Mwotiw','🐢 Lemu','🐢 Māmālie','🐢 Malua','🐢 Melemolem','🐢 Despåsiu'],
+medium:['⚡ Medium','⚡ Medio','⚡ متوسط','⚡ 中等','⚡ Vừa','⚡ Mwayen','⚡ Moyen','⚡ Médio','⚡ Средне','⚡ 보통','⚡ درمیانہ','⚡ Medium','🐢 Waena','⚡ Medium','⚡ Feololo','⚡ Lotoloto','⚡ Loma','⚡ Medium','⚡ Mediu'],
+fast:['🔥 Fast','🔥 Rápido','🔥 سريع','🔥 快','🔥 Nhanh','🔥 Vit','🔥 Rapide','🔥 Rápido','🔥 Быстро','🔥 빠르게','🔥 تیز','🔥 Mōkaj','🔥 Wiki','🔥 Mwittir','🔥 Vave','🔥 Vave','🔥 Totolo','🔥 Bekelel','🔥 Chåddik']
+};
+var IDX={};LANGS.forEach(function(l,i){IDX[l[0]]=i});
+function ui(k){return UI[k][IDX[home]]||UI[k][0]}
+/* vocab: term -> [simple English definition, es, ar, zh, vi, ht, fr, pt, ru, ko, ur] Pacific uses definition + loanword note */
+var VOCAB={
+noun:['person, place, or thing','sustantivo','اسم','名词','danh từ','non','nom','substantivo','существительное','명사','اسم'],
+pronoun:['word that replaces a noun','pronombre','ضمير','代词','đại từ','pwonon','pronom','pronome','местоимение','대명사','ضمیر'],
+verb:['action or being word','verbo','فعل','动词','động từ','vèb','verbe','verbo','глагол','동사','فعل'],
+adjective:['describing word','adjetivo','صفة','形容词','tính từ','adjektif','adjectif','adjetivo','прилагательное','형용사','صفت'],
+adverb:['word that tells how/when/where','adverbio','ظرف','副词','trạng từ','advèb','adverbe','advérbio','наречие','부사','متعلق فعل'],
+conjunction:['joining word','conjunción','حرف عطف','连词','liên từ','konjonksyon','conjonction','conjunção','союз','접속사','حرف ربط'],
+interjection:['feeling word','interjección','تعجب','感叹词','thán từ','entèjeksyon','interjection','interjeição','междометие','감탄사','فجائیہ'],
+preposition:['word showing place/time relation','preposición','حرف جر','介词','giới từ','prepozisyon','préposition','preposição','предлог','전치사','حرف جار'],
+article:['a, an, the','artículo','أداة تعريف','冠词','mạo từ','atik','article','artigo','артикль','관사','حرف تعریف'],
+singular:['one','singular','مفرد','单数','số ít','sengilye','singulier','singular','единственное число','단수','واحد'],
+plural:['more than one','plural','جمع','复数','số nhiều','pliryèl','pluriel','plural','множественное число','복수','جمع'],
+subject:['who/what does the action','sujeto','فاعل','主语','chủ ngữ','sijè','sujet','sujeito','подлежащее','주어','فاعل'],
+object:['who/what receives the action','objeto','مفعول به','宾语','tân ngữ','objè','objet','objeto','дополнение','목적어','مفعول'],
+possessive:['shows ownership','posesivo','ملكية','所有格','sở hữu','posesif','possessif','possessivo','притяжательный','소유격','ملکیتی'],
+comparative:['compares two','comparativo','مقارنة','比较级','so sánh hơn','konparatif','comparatif','comparativo','сравнительная степень','비교급','تقابلی'],
+superlative:['most of all','superlativo','تفضيل','最高级','so sánh nhất','sipèlatif','superlatif','superlativo','превосходная степень','최상급','اعلیٰ درجہ'],
+proper:['specific name, capitalized','propio','علم','专有','riêng','pwòp','propre','próprio','собственный','고유','خاص'],
+common:['general name','común','عام','普通','chung','komen','commun','comum','нарицательный','보통','عام'],
+tense:['time of the verb','tiempo verbal','زمن الفعل','时态','thì','tan vèb','temps','tempo verbal','время глагола','시제','زمانہ'],
+sentence:['complete thought','oración','جملة','句子','câu','fraz','phrase','frase','предложение','문장','جملہ'],
+choose:['pick','elige','اختر','选择','chọn','chwazi','choisis','escolhe','выбери','고르세요','منتخب کریں'],
+correct:['right','correcto','صحيح','正确','đúng','kòrèk','correct','correto','верно','맞아요','درست'],
+belonging:['owned by','perteneciente a','يخص','属于','thuộc về','pou','appartenant à','pertencente a','принадлежащий','~의 것','ملکیت'],
+describe:['tell what it is like','describir','يصف','描述','miêu tả','dekri','décrire','descrever','описывать','묘사하다','بیان کرنا'],
+action:['doing something','acción','فعل/حدث','动作','hành động','aksyon','action','ação','действие','행동','عمل']
+};
+var home='en';try{home=localStorage.getItem('grammarRapHomeLang')||'en'}catch(e){}
+if(!IDX.hasOwnProperty(home))home='en';
+var learned={},lastPrompt='';
+var bar=document.createElement('div');bar.id='i18nBar';
+bar.innerHTML='<label id="i18nPick"></label><select id="i18nSel" aria-label="Language"></select><button id="i18nHear" type="button"></button><button id="i18nSay" type="button"></button>';
+var chip=document.createElement('div');chip.id='i18nChip';
+function mount(){var main=document.querySelector('main')||document.body;if(!document.getElementById('i18nBar'))main.insertBefore(bar,main.firstChild);
+ var p=document.getElementById('prompt')||document.getElementById('questionBody')||document.getElementById('choices');
+ if(p&&p.parentNode&&!document.getElementById('i18nChip'))p.parentNode.insertBefore(chip,p.nextSibling);}
+var sel=bar.querySelector('#i18nSel');
+LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];sel.appendChild(o)});
+sel.value=home;
+sel.onchange=function(){setHome(sel.value)};
+bar.querySelector('#i18nHear').onclick=function(){hear()};
+bar.querySelector('#i18nSay').onclick=function(){say()};
+function promptText(){var p=document.getElementById('prompt')||document.getElementById('questionBody')||document.getElementById('questionTitle');return p?p.innerText.trim():''}
+function hear(){try{var t=promptText();var c=document.getElementById('choices');if(c)t+='. '+Array.from(c.querySelectorAll('button')).map(function(b){return b.innerText}).join('. ');
+ var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.72;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(){var t=promptText();chip.style.display='block';chip.innerHTML='🗣 <b>Say it in English:</b> '+escapeHtml(t)+'<div id="i18nFrame">'+ui('frame')+': “I choose ___ because ___.”</div>'}
+function escapeHtml(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function keyWord(t){var low=' '+t.toLowerCase()+' ';var keys=Object.keys(VOCAB).sort(function(a,b){return b.length-a.length});
+ for(var i=0;i<keys.length;i++){if(low.indexOf(keys[i])>-1)return keys[i]}
+ var m=t.match(/[“\"]([^”\"]{1,30})[”\"]/);if(m)return m[1].toLowerCase();
+ var w=t.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>3});return w[0]?w[0].toLowerCase():''}
+function gloss(term){var v=VOCAB[term];if(!v)return term;
+ if(home==='en')return v[0];
+ var idx=IDX[home];if(idx>=1&&idx<=10)return v[idx]+' — '+v[0];
+ return v[0]+' ('+term+')'}
+function updateChip(){var t=promptText();if(!t||t===lastPrompt&&chip.style.display==='block')return;lastPrompt=t;
+ var k=keyWord(t);if(k)learned[k]=1;
+ var lv=1;var le=document.getElementById('level')||document.getElementById('levelLabel');if(le){var m=le.innerText.match(/([123])/);if(m)lv=+m[1]}
+ var hintOp=lv===1?1:lv===2?0.75:0.45;
+ chip.style.display='block';
+ chip.innerHTML='📖 <b>'+escapeHtml(k)+'</b> = '+escapeHtml(gloss(k))+
+  '<div id="i18nFrame">'+ui('frame')+': “I choose ___ because ___.”</div>'+
+  '<div style="opacity:'+hintOp+'">💡 '+ui('hint')+'</div>';
+ appendVocab();}
+function appendVocab(){var r=document.getElementById('report');var end=document.getElementById('end')||document.getElementById('endScreen');
+ if(!r||!end||end.classList.contains('hidden'))return;
+ var old=document.getElementById('i18nVocab');if(old)old.remove();
+ var words=Object.keys(learned);if(!words.length)return;
+ var d=document.createElement('div');d.id='i18nVocab';
+ d.innerHTML='<h3>'+ui('vocab')+'</h3>'+words.map(function(w){return '<p><b>'+escapeHtml(w)+'</b> = '+escapeHtml(gloss(w))+'</p>'}).join('');
+ r.appendChild(d);}
+var PHRASES=[['▶ Play Now','play'],['Play Now','play'],['Next ▶','next'],['◀ Back','back'],['✅ Correct!','correct'],['💪 Not quite.','notquite'],['⚡ Power-Up Report','report'],['💪 Your strengths','strong'],['🎯 Power up next','weak'],['📚 Study this','study'],['🎯 Practice My Weak Spot','practice'],['↻ Play Again','again'],['🐢 Slow','slow'],['⚡ Medium','medium'],['🔥 Fast','fast'],['Pick your language. First name is optional.','pick']];
+var orig=new WeakMap();
+function translateDOM(){if(home==='en')return;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){if(n.parentNode&&/SCRIPT|STYLE|SELECT|OPTION/.test(n.parentNode.tagName))return;
+  if(!orig.has(n))orig.set(n,n.nodeValue);
+  var src=orig.get(n),out=src;
+  PHRASES.forEach(function(p){if(out.indexOf(p[0])>-1)out=out.split(p[0]).join(ui(p[1]))});
+  out=out.replace(/\bLevel\b/g,ui('level'));
+  if(out!==n.nodeValue)n.nodeValue=out;});
+ var rules=document.getElementById('rules');if(rules&&!rules.dataset.i18nHow){rules.dataset.i18nHow='1';
+  var d=document.createElement('div');d.id='i18nHow';d.style.marginTop='6px';rules.appendChild(d)}
+ var how=document.getElementById('i18nHow');if(how)how.textContent=ui('how');}
+function setHome(code){home=code;sel.value=code;
+ try{localStorage.setItem('grammarRapHomeLang',code)}catch(e){}
+ document.documentElement.lang=code;document.documentElement.dir=RTL[code]?'rtl':'ltr';
+ try{lang=(code==='es'?'es':'en');if(typeof renderStart==='function')renderStart();
+  var ob=document.getElementById('onboard')||document.getElementById('onboardScreen');
+  if(ob&&!ob.classList.contains('hidden')&&typeof obRender==='function')obRender();}catch(e){}
+ bar.querySelector('#i18nPick').textContent='🌐 '+ui('pick');
+ bar.querySelector('#i18nHear').textContent=ui('hear');
+ bar.querySelector('#i18nSay').textContent=ui('say');
+ lastPrompt='';translateDOM();updateChip();appendVocab();
+ try{if(typeof profile!=='undefined'){profile.lang=lang;if(typeof saveProfile==='function')saveProfile()}}catch(e){}}
+function onboardPicker(){var b=document.getElementById('obBody');if(!b||document.getElementById('i18nObSel'))return;
+ if(!/English|Español/.test(b.innerText))return;
+ var s=sel.cloneNode(true);s.id='i18nObSel';s.value=home;s.style.margin='8px';s.setAttribute('aria-label',ui('pick'));
+ s.onchange=function(){setHome(s.value)};b.appendChild(s);}
+var busy=false;
+var obs=new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;mount();onboardPicker();translateDOM();updateChip();appendVocab()},120)});
+function init(){mount();setHome(home);obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!--/GRAMMAR_RAP_I18N_V1-->
+
+<!--GR_COMPACT_OB_V1: NEXT/language/name/Full Page visible in embed, no internal scroll-->
+<style id="gr-compact-ob">
+html,body{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+main{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:3px;padding:4px!important;box-sizing:border-box}
+#a11yBar,#i18nBar{flex:0 0 auto;margin:0!important;gap:4px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;padding:0 118px 0 0;scrollbar-width:none}
+#a11yBar::-webkit-scrollbar,#i18nBar::-webkit-scrollbar{display:none}
+#a11yBar button,#i18nBar button,#i18nBar select{font-size:11px!important;padding:3px 8px!important;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.6)}
+#i18nBar select{max-width:150px}
+#gr-fs-btn{top:4px!important;right:4px!important;font-size:12px!important;padding:4px 9px!important;z-index:99999}
+main>.shell{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;padding:5px!important}
+.stage{height:100%!important;max-height:100%!important;overflow:hidden!important;padding:6px 10px!important;display:flex!important;flex-direction:column!important}
+#onboardScreen .logo{font-size:clamp(16px,4vh,24px)!important;margin:0!important;line-height:1}
+#onboardScreen .kicker{font-size:9px!important;margin:1px 0 0}
+#onboardScreen h1,#onboardScreen h1.obTitle{font-size:clamp(19px,5vh,28px)!important;margin:1px 0 0!important;line-height:1.02}
+#onboardScreen .tagline{font-size:clamp(12px,2.8vh,15px)!important;margin:2px auto 0!important;line-height:1.25}
+#onboardScreen .langRow{margin:0!important;text-align:center}
+#onboardScreen .langBtn{padding:3px 10px!important;font-size:12px!important}
+.obBody{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;justify-content:center!important;padding:2px!important}
+.obBody input{font-size:16px!important;padding:7px 10px!important;margin:5px auto!important}
+.obGrid{margin:4px 0!important;gap:6px!important}
+.obGrid button{font-size:20px!important;padding:5px 11px!important}
+.obGrid button.langPick{font-size:15px!important;padding:6px 14px!important}
+.obGrid .swatch,.swatch{width:34px!important;height:34px!important}
+#i18nObSel{display:block;margin:4px auto!important;font-size:13px!important;padding:4px 8px!important;max-width:92%}
+.confRow{padding:4px 8px!important;margin:3px auto!important;font-size:13px!important}
+.confRow button{font-size:13px!important;padding:5px 8px!important}
+.obBody .choices{margin-top:5px!important;gap:6px!important}
+.obBody .choices button{padding:7px!important;font-size:14px!important}
+.obBody .bigCard{padding:8px 14px!important}
+.obBody .bigWord{font-size:clamp(22px,6vh,34px)!important}
+.obBody .sentence,.obPrompt{font-size:clamp(15px,3.8vh,21px)!important;margin:5px!important;line-height:1.3!important}
+.obInstr{font-size:14px!important}
+#onboardScreen .progressWrap,#onboardScreen .obBar,#onboardScreen .obProgWrap{flex:0 0 auto;height:8px!important;margin:3px 0 2px!important}
+#onboardScreen .obActions,#onboardScreen .obNav,#onboardScreen .actions{flex:0 0 auto;margin-top:2px!important;padding-top:0!important;min-height:0!important;gap:10px;align-items:center}
+#obNext{font-size:16px!important;padding:8px 30px!important}
+#obBack{font-size:14px!important;padding:7px 18px!important}
+@media(max-height:430px){
+ #onboardScreen .kicker{display:none!important}
+ #onboardScreen .logo{font-size:16px!important}
+ #onboardScreen h1,#onboardScreen h1.obTitle{font-size:19px!important}
+ #onboardScreen .tagline{font-size:12px!important}
+ .obGrid button{font-size:17px!important;padding:4px 9px!important}
+ .obGrid button.langPick{font-size:14px!important;padding:5px 11px!important}
+ .obBody input{padding:5px 9px!important;font-size:15px!important}
+ #obNext{padding:6px 26px!important;font-size:15px!important}
+}
+</style>
+<script id="gr-compact-ob-js">
+(function(){document.documentElement.dataset.grCompactOb='1';
+function fit(){var n=document.getElementById('obNext');if(n)n.style.visibility='visible';}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
+window.addEventListener('resize',fit);})();
+</script>
 </body></html>
